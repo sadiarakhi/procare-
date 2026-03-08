@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareLink - Nurse Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary-color: #06b6d4;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+        --danger-color: #ef4444;
+        --light-bg: #f8fafc;
+        --dark-text: #1e293b;
+        --light-text: #64748b;
+        --white: #ffffff;
+        --border-color: #e2e8f0;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { font-family: "Inter", sans-serif; background: var(--light-bg); color: var(--dark-text); line-height: 1.6; }
+
+      .sidebar { min-height: 100vh; background: var(--white); border-right: 1px solid var(--border-color); box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); position: fixed; width: 280px; z-index: 1000; transition: transform 0.3s ease; }
+      .sidebar-brand { padding: 1.5rem; border-bottom: 1px solid var(--border-color); }
+      .brand-link { text-decoration: none; color: var(--dark-text); font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; }
+      .brand-icon { color: var(--primary-color); margin-right: 0.5rem; font-size: 1.8rem; }
+      .sidebar-nav { padding: 1rem 0; }
+      .nav-link { display: flex; align-items: center; padding: 0.75rem 1.5rem; color: var(--light-text); text-decoration: none; transition: all 0.3s ease; }
+      .nav-link.active, .nav-link:hover { background: rgba(37, 99, 235, 0.1); color: var(--primary-color); border-right: 3px solid var(--primary-color); }
+      .nav-link i { width: 20px; margin-right: 0.75rem; text-align: center; }
+
+      .main-content { margin-left: 280px; min-height: 100vh; }
+      .topbar { background: var(--white); border-bottom: 1px solid var(--border-color); padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 999; }
+      .nurse-info { display: flex; align-items: center; background: var(--light-bg); padding: 0.5rem 1rem; border-radius: 50px; border: 1px solid var(--border-color); }
+      .nurse-avatar { width: 35px; height: 35px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; margin-right: 0.5rem; }
+
+      .content-area { padding: 2rem; }
+      .dashboard-card { background: var(--white); border-radius: 15px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); border: 1px solid var(--border-color); margin-bottom: 2rem; }
+      .card-header { padding: 1.5rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+      .btn-modern { background: var(--primary-color); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 25px; font-weight: 500; transition: 0.3s; }
+      .btn-modern:hover { background: var(--primary-dark); transform: translateY(-2px); }
+      .btn-logout { background: var(--danger-color); color: white; border: none; padding: 0.5rem 1.2rem; border-radius: 25px; }
+
+      .table-modern thead th { background: #f1f5f9; padding: 1rem; font-weight: 600; }
+      .table-modern tbody td { padding: 1rem; vertical-align: middle; }
+      .status-badge { padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+      .status-badge.pending { background: #fef3c7; color: #92400e; }
+      .status-badge.paid { background: #d1fae5; color: #065f46; }
+      .status-badge.cancelled { background: #fee2e2; color: #991b1b; }
+      
+      .empty-state { text-align: center; padding: 3rem; color: #94a3b8; }
+      @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .main-content { margin-left: 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="#" class="brand-link"><i class="fas fa-heart-pulse brand-icon"></i> CareLink</a>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="#appointmentsSection" class="nav-link"><i class="fas fa-calendar-check"></i> Appointments</a>
+        <a href="#paymentSection" class="nav-link"><i class="fas fa-money-bill-wave"></i> My Payments</a>
+      </nav>
+    </div>
+
+    <div class="main-content">
+      <div class="topbar">
+        <button class="btn d-lg-none" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="nurse-info">
+          <div class="nurse-avatar"><i class="fas fa-user-nurse"></i></div>
+          <span id="nurseName">Nurse</span>
+        </div>
+        <button class="btn btn-logout" id="btnLogout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+      </div>
+
+      <div class="content-area">
+        <h3 class="mb-4">Welcome, <span id="welcomeName" class="text-primary">Nurse</span>!</h3>
+
+        <div class="dashboard-card" id="appointmentsSection">
+          <div class="card-header">
+            <h5 class="m-0"><i class="fas fa-calendar-alt text-primary me-2"></i>My Appointments</h5>
+            <button class="btn btn-modern" id="btnLoadAppointments"><i class="fas fa-sync me-1"></i> Refresh</button>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-modern">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Patient Name</th>
+                    <th>Service Fee</th>
+                    <th>Status</th>
+                    <th>My Earnings (70%)</th>
+                  </tr>
+                </thead>
+                <tbody id="tblAppointments">
+                  <tr><td colspan="5" class="empty-state">Click refresh to load appointments</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-card" id="paymentSection">
+          <div class="card-header">
+            <h5 class="m-0"><i class="fas fa-wallet text-success me-2"></i>Payment History</h5>
+            <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" id="payStatusFilter" onchange="loadPayments(this.value)">
+                    <option value="all">All Payments</option>
+                    <option value="pending">Pending</option>
+                    <option value="paid">Paid</option>
+                </select>
+                <button class="btn btn-modern" id="btnLoadPaymentStatus"><i class="fas fa-sync"></i></button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-modern">
+                <thead>
+                  <tr>
+                    <th>Appt ID</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>My Share</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="tblNursePayments">
+                  <tr><td colspan="5" class="empty-state">Click refresh to load payments</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const API = "http://127.0.0.1:5000";
+      const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+      // Auth Check
+      if (!user.id || user.role !== "nurse") {
+        alert("Access denied!");
+        window.location.href = "../pages/register.html";
+      } else {
+        document.getElementById("nurseName").textContent = user.name;
+        document.getElementById("welcomeName").textContent = user.name;
+      }
+
+      // Logout
+      document.getElementById("btnLogout").onclick = () => {
+        localStorage.removeItem("user");
+        window.location.href = "../pages/register.html";
+      };
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("show");
+      }
+
+      // ✅ Load Appointments Function
+      document.getElementById("btnLoadAppointments").onclick = async () => {
+        const tbody = document.getElementById("tblAppointments");
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        
+        try {
+          const res = await fetch(`${API}/api/appointments`);
+          const rows = await res.json();
+          const myAppointments = rows.filter(r => r.nurse_id == user.id);
+
+          if (myAppointments.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No appointments found.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = "";
+        myAppointments.forEach(r => {
+    const tr = document.createElement("tr");
+    
+    // ডাটাবেসের স্ট্যাটাস যাই হোক, সেটি সুন্দর করে দেখানোর লজিক
+    const rawStatus = r.status ? r.status.toLowerCase() : 'pending';
+    const displayStatus = rawStatus.toUpperCase();
+
+    tr.innerHTML = `
+        <td><strong>#${r.id}</strong></td>
+        <td>${r.patient_name || "Patient #" + r.patient_id}</td>
+        <td>$${Number(r.service_fee || 0).toFixed(2)}</td>
+        <td>
+            <span class="status-badge ${rawStatus}">
+                ${displayStatus}
+            </span>
+        </td>
+        <td class="fw-bold text-success">$${Number(r.nurse_amount || 0).toFixed(2)}</td>
+    `;
+    tbody.appendChild(tr);
+});
+        } catch (e) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-danger text-center">Error: ${e.message}</td></tr>`;
+        }
+      };
+
+      // ✅ Load Payments Function
+      async function loadPayments(status = 'all') {
+        const tbody = document.getElementById("tblNursePayments");
+        tbody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+        
+        try {
+          const res = await fetch(`${API}/api/nurse-payments/nurse/${user.id}?status=${status}`);
+          const payments = await res.json();
+          
+          if (!payments || payments.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No ${status} payments found.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = "";
+          payments.forEach(p => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>#${p.appointment_id}</td>
+              <td>$${p.service_amount}</td>
+              <td><span class="status-badge ${p.payment_status}">${p.payment_status}</span></td>
+              <td><strong>$${p.nurse_amount}</strong></td>
+              <td>${p.payment_date ? new Date(p.payment_date).toLocaleDateString() : '---'}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } catch (e) {
+          tbody.innerHTML = `<tr><td colspan="5" class="text-danger text-center">Error loading payments.</td></tr>`;
+        }
+      }
+
+      document.getElementById("btnLoadPaymentStatus").onclick = () => {
+          const status = document.getElementById("payStatusFilter").value;
+          loadPayments(status);
+      };
+
+      // Initial Load
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("btnLoadAppointments").click();
+        loadPayments('all');
+      });
+    </script>
+  </body>
+</html>
