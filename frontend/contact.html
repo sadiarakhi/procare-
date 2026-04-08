@@ -38,17 +38,9 @@
     }
 
     @keyframes gradientShift {
-      0% {
-        background-position: 0% 50%;
-      }
-
-      50% {
-        background-position: 100% 50%;
-      }
-
-      100% {
-        background-position: 0% 50%;
-      }
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .hero-title {
@@ -57,137 +49,56 @@
       text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
     }
 
-    .section-padding {
-      padding: 80px 0;
-    }
+    .section-padding { padding: 80px 0; }
+    .section-title { font-size: 2.5rem; font-weight: 700; color: var(--dark-text); margin-bottom: 1rem; }
+    .section-subtitle { font-size: 1.2rem; color: var(--light-text); margin-bottom: 3rem; }
 
-    .section-title {
-      font-size: 2.5rem;
-      font-weight: 700;
-      color: var(--dark-text);
-      margin-bottom: 1rem;
-    }
-
-    .section-subtitle {
-      font-size: 1.2rem;
-      color: var(--light-text);
-      margin-bottom: 3rem;
-    }
-
-    .contact-info {
-      background: var(--light-bg);
-      border-radius: 15px;
-      padding: 2rem;
-    }
-
-    .contact-item {
-      display: flex;
-      align-items: center;
-      margin-bottom: 1rem;
-    }
-
+    .contact-info { background: var(--light-bg); border-radius: 15px; padding: 2rem; }
+    .contact-item { display: flex; align-items: center; margin-bottom: 1rem; }
     .contact-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 10px;
+      width: 50px; height: 50px; border-radius: 10px;
       background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-right: 1rem;
+      color: white; display: flex; align-items: center; justify-content: center; margin-right: 1rem;
     }
 
     .contact-form {
-      background: white;
-      border-radius: 15px;
-      padding: 2rem;
+      background: white; border-radius: 15px; padding: 2rem;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     }
+    .text-primary { color: #2563eb !important; }
+    .fw-bold { font-weight: 700 !important; }
 
-    .form-control {
-      border-radius: 10px;
-      border: 1px solid rgba(0, 0, 0, 0.1);
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-    }
-
-    .form-control:focus {
-      border-color: var(--primary-color);
-      box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25);
-    }
+    .form-control { border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.1); padding: 0.75rem 1rem; margin-bottom: 1rem; }
+    .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.25); }
 
     .btn-hero {
       background: linear-gradient(45deg, #667eea, #764ba2);
-      border: none;
-      color: white;
-      padding: 15px 35px;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border-radius: 50px;
-      transition: all 0.3s ease;
+      border: none; color: white; padding: 15px 35px; font-size: 1.1rem;
+      font-weight: 600; border-radius: 50px; transition: all 0.3s ease;
       box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
     }
 
-    .btn-hero:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
-      color: white;
-    }
-
-    .map-container {
-      border-radius: 15px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    }
-
-    .footer {
-      background: #1a1a2e;
-      color: white;
-      padding: 60px 0 30px;
-    }
-
-    .footer-brand {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 1rem;
-    }
-
-    .footer-links a {
-      color: rgba(255, 255, 255, 0.7);
-      text-decoration: none;
-      transition: color 0.3s ease;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
+    .btn-hero:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); color: white; }
+    .map-container { border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
+    .footer { background: #1a1a2e; color: white; padding: 60px 0 30px; }
+    .footer-brand { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; }
+    .footer-links a { color: rgba(255, 255, 255, 0.7); text-decoration: none; transition: color 0.3s ease; display: block; margin-bottom: 8px; }
+    .footer-links a:hover { color: white; }
 
     .social-links a {
-      display: inline-flex;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
-      color: white;
-      align-items: center;
-      justify-content: center;
-      margin-right: 10px;
-      transition: all 0.3s ease;
+      display: inline-flex; width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1); color: white; align-items: center;
+      justify-content: center; margin-right: 10px; transition: all 0.3s ease;
     }
-
-    .social-links a:hover {
-      background: var(--primary-color);
-      transform: translateY(-3px);
-    }
+    .social-links a:hover { background: var(--primary-color); transform: translateY(-3px); }
+    
+    /* Payment Section Styling */
+    .payment-box { background: #f0f7ff; border: 1px solid #cce3ff; border-radius: 12px; padding: 15px; margin-top: 15px; }
   </style>
 </head>
 
 <body>
 
-  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg bg-transparent navbar-dark fixed-top">
     <div class="container">
       <a class="navbar-brand" href="index.html"><i class="fas fa-heart-pulse me-2"></i>CareLink</a>
@@ -205,15 +116,12 @@
           <li class="nav-item"><a class="nav-link" href="pages/blog.html">Blog</a></li>
           <li class="nav-item"><a class="nav-link" href="oxygen.html">Oxygen Cylinder</a></li>
           <li class="nav-item"><a class="nav-link active" href="contact.html">Contact Us</a></li>
-          <li class="nav-item">
-            <a href="pages/register.html" class="btn btn-hero btn-xs">Login</a>
-          </li>
+          <li class="nav-item"><a href="pages/register.html" class="btn btn-hero btn-xs py-1 px-3" style="font-size: 0.9rem;">Login</a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section -->
   <section class="hero-section">
     <div class="container">
       <h1 class="hero-title">Contact CareLink</h1>
@@ -221,15 +129,12 @@
     </div>
   </section>
 
-  <!-- Contact Section -->
   <section class="section-padding">
     <div class="container">
       <div class="row">
         <div class="col-lg-8 mx-auto text-center">
           <h2 class="section-title">Get in Touch</h2>
-          <p class="section-subtitle">
-            Ready to learn more about our services? Contact us today for a free consultation.
-          </p>
+          <p class="section-subtitle">Ready to learn more about our services? Contact us today for a free consultation.</p>
         </div>
       </div>
 
@@ -237,86 +142,92 @@
         <div class="col-lg-4 mb-4">
           <div class="contact-info">
             <h4 class="mb-4">Contact Information</h4>
-
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-phone"></i>
-              </div>
-              <div>
-                <h6>24/7 Helpline</h6>
-                <p class="mb-0">+880 1234-567890</p>
-              </div>
+              <div class="contact-icon"><i class="fas fa-phone"></i></div>
+              <div><h6>24/7 Helpline</h6><p class="mb-0">+880 1234-567890</p></div>
             </div>
-
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-envelope"></i>
-              </div>
-              <div>
-                <h6>Email Us</h6>
-                <p class="mb-0">info@carelink.com</p>
-              </div>
+              <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+              <div><h6>Email Us</h6><p class="mb-0">info@carelink.com</p></div>
             </div>
-
             <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
-              <div>
-                <h6>Visit Us</h6>
-                <p class="mb-0">Dhaka, Bangladesh</p>
-              </div>
-            </div>
-
-            <div class="contact-item">
-              <div class="contact-icon">
-                <i class="fas fa-clock"></i>
-              </div>
-              <div>
-                <h6>Working Hours</h6>
-                <p class="mb-0">24/7 Available</p>
-              </div>
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div><h6>Visit Us</h6><p class="mb-0">Dhaka, Bangladesh</p></div>
             </div>
           </div>
 
           <div class="mt-4">
             <h5>Emergency Contact</h5>
-            <p>For urgent medical assistance, call our emergency line:</p>
             <h4 class="text-danger">+880 1711-223344</h4>
           </div>
         </div>
 
         <div class="col-lg-8">
           <div class="contact-form">
-            <h4 class="mb-4">Send us a Message</h4>
+            <h4 class="mb-4">Send us a Message & Process Payment</h4>
+            
             <form id="contactForm">
               <div class="row">
                 <div class="col-md-6">
                   <input type="text" class="form-control" id="name" placeholder="Full Name" required autocomplete="off">
-        </div>
-        <div class="col-md-6">
-          <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required autocomplete="off">
-        </div>
-      </div>
-      <input type="email" class="form-control" id="email" placeholder="Email Address" required autocomplete="off">
-              <select class="form-control" id="service" required>
+                </div>
+                <div class="col-md-6">
+                  <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required autocomplete="off">
+                </div>
+              </div>
+              
+              <input type="email" class="form-control" id="email" placeholder="Email Address" required autocomplete="off">
+
+              <select class="form-control" id="mainService" onchange="handleServiceChange()" required>
                 <option value="">Select Service Needed</option>
                 <option value="home-care">Home Care Services</option>
-                <option value="skilled-nursing">Skilled Nursing</option>
+                <option value="skilled-nursing">Skilled Nursing (Nurse List)</option>
                 <option value="rehabilitation">Rehabilitation Services</option>
                 <option value="palliative">Palliative Care</option>
-                <option value="oxygen-cylinder">Oxygen Cylinder Services</option>
-                <option value="other">Other</option>
+                <option value="oxygen">Oxygen Cylinder Services</option>
+                <option value="24-7">24/7 Home Care</option>
+                <option value="family-support">Family Support</option>
               </select>
-              <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your care needs..."
-                required></textarea>
-              <button type="submit" class="btn btn-hero btn-lg w-100">Send Message</button>
+
+              <div id="subServiceWrapper" class="mt-2" style="display:none;">
+                <label class="small text-muted">Select Specific Plan:</label>
+                <select class="form-control" id="subService"></select>
+              </div>
+
+              <div id="nurseTableWrapper" class="mt-3" style="display:none;">
+                <h6 class="small fw-bold"><i class="fas fa-user-nurse me-2"></i> Available Nurse List</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm table-bordered mt-1" style="font-size: 0.85rem;">
+                    <thead class="table-light">
+                      <tr><th>Select</th><th>Nurse Name</th><th>Contact</th><th>Service</th><th>Amount</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="nurseListBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="payment-box">
+                <h6 class="text-primary small fw-bold mb-3"><i class="fas fa-wallet me-2"></i> Make Payment</h6>
+                <div class="row g-2">
+                  <div class="col-md-4"><input type="number" class="form-control mb-0" id="p_amount" placeholder="Amount"></div>
+                  <div class="col-md-4">
+                    <select class="form-control mb-0" id="p_method">
+                      <option value="bkash">bKash</option>
+                      <option value="nagad">Nagad</option>
+                      <option value="card">Card</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <textarea class="form-control mt-3" id="message" rows="3" placeholder="Tell us about your care needs..." required></textarea>
+              
+              <button type="submit" class="btn btn-hero btn-lg w-100" id="btnSubmit">Send Message & Pay</button>
             </form>
           </div>
         </div>
       </div>
 
-      <!-- Map Section -->
       <div class="row mt-5">
         <div class="col-12">
           <div class="map-container">
@@ -331,7 +242,6 @@
     </div>
   </section>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="row">
@@ -384,7 +294,7 @@
       <hr style="border-color: rgba(255, 255, 255, 0.1)" />
       <div class="row">
         <div class="col-md-6">
-          <p class="mb-0">&copy; 2025 CareLink. All rights reserved.</p>
+          <p class="mb-0">© 2025 CareLink. All rights reserved.</p>
         </div>
         <div class="col-md-6 text-md-end">
           <p class="mb-0">Privacy Policy | Terms of Service</p>
@@ -395,87 +305,203 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
   <script>
-    document.getElementById('contactForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
+    
+    // 1. Bandend API Path
+    const API = "http://localhost:5000";
 
-      const name = document.getElementById('name').value;
-      const phone = document.getElementById('phone').value;
-      const email = document.getElementById('email').value;
-      const service = document.getElementById('service').value;
-      const message = document.getElementById('message').value;
-      const submitBtn = this.querySelector('button[type="submit"]');
+    // 2. Service list data
+    const serviceOptions = {
+        "home-care": ["Basic Care (Daily)", "Premium Care (Weekly)", "Complete Care (Monthly)", "Child Care"],
+        "rehabilitation": ["Physiotherapy", "Stroke Recovery", "Speech Therapy"],
+        "palliative": ["Pain Management", "Emotional Support", "End-of-Life Care"],
+        "oxygen": ["Cylinder Delivery", "Concentrator Rental", "Emergency Setup"],
+        "24-7": ["Full-day Nursing", "Night Shift Care", "Live-in Caregiver"],
+        "family-support": ["Elderly Companion", "Respite Care", "Family Counseling"]
+    };
 
-      if (!name || !phone || !email || !service) {
-        alert('Please fill in all required fields.');
-        return;
-      }
+    // 3. Static nurse list data
+    const nurses = [
+      { name: "Mst. Rahima", phone: "01712-XXXXXX", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
+      { name: "Sultana Akter", phone: "01823-XXXXXX", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
+      { name: "Ayesha Khatun", phone: "01911-XXXXXX", service: "Basic Care (Daily)", amount: "15000 tk", status: "Active" },
+      { name: "Farida Begum", phone: "01678-XXXXXX", service: "Child Care", amount: "1000 tk per day", status: "Active" },
+      { name: "Salma Islam", phone: "01552-XXXXXX", service: "Physiotherapy", amount: "10000 tk", status: "Active" },
+      { name: "Rina Parvin", phone: "01722-XXXXXX", service: "Stroke Recovery", amount: "7000 tk", status: "Active" },
+      { name: "Fatema Tuz Zohra", phone: "01301-XXXXXX", service: "Speech Therapy", amount: "7000 tk", status: "Active" },
+      { name: "Lipia Khatun", phone: "01402-XXXXXX", service: "Pain Management", amount: "4000 tk", status: "Active" },
+      { name: "Shahnaz Parvin", phone: "01881-XXXXXX", service: "Emotional Support", amount: "3000 tk", status: "Active" },
+      { name: "Jahanara Begum", phone: "01991-XXXXXX", service: "End-of-Life Care", amount: "30000 tk", status: "Active" },
+      { name: "Oxy Supplier 1", phone: "01711-223344", service: "Cylinder Delivery", amount: "3500 tk", status: "Active" },
+      { name: "Oxy Supplier 2", phone: "01711-223344", service: "Concentrator Rental", amount: "2500 tk", status: "Active" },
+      { name: "Oxy Supplier 3", phone: "01711-223344", service: "Emergency Setup", amount: "1500 tk", status: "Active" },
+      { name: "Rokeya Sultana", phone: "01521-XXXXXX", service: "Full-day Nursing", amount: "1000 tk per day", status: "Active" },
+      { name: "Taslima Akter", phone: "01622-XXXXXX", service: "Night Shift Care", amount: "800 tk per day", status: "Active" },
+      { name: "Monowara Begum", phone: "01755-XXXXXX", service: "Live-in Caregiver", amount: "40000 tk", status: "Active" },
+      { name: "Kulsum Bibi", phone: "01866-XXXXXX", service: "Elderly Companion", amount: "15000 tk", status: "Active" },
+      { name: "Rabeya Begum", phone: "01977-XXXXXX", service: "Respite Care", amount: "10000 tk", status: "Active" },
+      { name: "Nasima Akter", phone: "01311-XXXXXX", service: "Family Counseling", amount: "4000 tk", status: "Active" }
+    ];
 
-      // Show loading state
-      submitBtn.textContent = 'Sending...';
-      submitBtn.disabled = true;
-      //posted data to backend and handled response
-      try {
-        // Send to Backend
-        const response = await fetch("http://localhost:5000/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name,
-            email,
-            phone,
-            service, // Your backend uses 'service' to determine 'finalService'
-            message
-          })
-        });
+    // 4. Function to show sub-services and nurse list when selecting a service
+    function handleServiceChange() {
+        const main = document.getElementById('mainService').value;
+        const subWrapper = document.getElementById('subServiceWrapper');
+        const subSelect = document.getElementById('subService');
+        const nurseWrapper = document.getElementById('nurseTableWrapper');
+        const nurseListBody = document.getElementById('nurseListBody');
 
-        const data = await response.json();
+        subSelect.innerHTML = "";
+        subWrapper.style.display = "none";
+        nurseWrapper.style.display = "none";
 
-        if (response.ok) {
-          // Success!
-          alert(data.message || 'Thank you for your message! We will contact you soon.');
-          document.getElementById('contactForm').reset();
-        } else {
-          // Backend error (e.g., validation failed)
-          alert('Error: ' + (data.error || 'Failed to send message.'));
+        if (serviceOptions[main]) {
+            subWrapper.style.display = "block";
+            serviceOptions[main].forEach(opt => {
+                const o = document.createElement("option");
+                o.value = opt; o.text = opt;
+                subSelect.appendChild(o);
+            });
         }
 
-      } catch (err) {
-        console.error("Network Error:", err);
-        alert('Could not connect to the server. Please try again later.');
-      } finally {
-        // Restore button state
-        submitBtn.textContent = 'Send Message';
-        submitBtn.disabled = false;
-      }
-      // Create message object
-      const contactMessage = {
-        id: Date.now(), // Unique ID
-        name: name,
-        email: email,
-        phone: phone,
-        service: service,
-        message: message,
-        status: 'new',
-        created_at: new Date().toISOString()
-      };
+        if (main === "skilled-nursing") {
+            nurseWrapper.style.display = "block";
+            nurseListBody.innerHTML = nurses.map((n, index) => `
+              <tr>
+                <td class="text-center">
+                  <input type="radio" name="selectedNurse" value="${n.name}" id="nurse_${index}">
+                </td>
+                <td><label for="nurse_${index}" style="cursor:pointer">${n.name}</label></td>
+                <td>${n.phone}</td>
+                <td>${n.service}</td>
+                <td class="fw-bold text-primary">${n.amount}</td>
+                <td><span class="badge bg-success">${n.status}</span></td>
+              </tr>
+            `).join('');
+        }
+    }
 
-      // Save to localStorage
-      saveContactMessage(contactMessage);
+    // 5. Main function to save form data to server and local storage
+    document.addEventListener("DOMContentLoaded", function() {
+        const form = document.getElementById('contactForm');
+        if (!form) return; // Exit if there is no form
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name')?.value.trim() || '';
+            const phone = document.getElementById('phone')?.value.trim() || '';
+            const email = document.getElementById('email')?.value.trim() || '';
+            const mainService = document.getElementById('mainService')?.value || '';
+            const subService = document.getElementById('subService')?.value || '';
+            const message = document.getElementById('message')?.value.trim() || '';
+            
+            // p_amount and p_method may not contain elements, so take it with caution
+            const p_amountElem = document.getElementById('p_amount');
+            const p_methodElem = document.getElementById('p_method');
+            const p_amount = p_amountElem ? p_amountElem.value : '0';
+            const p_method = p_methodElem ? p_methodElem.value : '';
+
+            // If a nurse is selected, take her name
+            const selectedNurseInput = document.querySelector('input[name="selectedNurse"]:checked');
+            const selectedNurse = selectedNurseInput ? selectedNurseInput.value : '';
+
+            const submitBtn = document.getElementById('btnSubmit');
+            if (!submitBtn) return;
+
+            if (!name || !phone || !email || !mainService) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Showing loading state
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Processing...';
+            submitBtn.disabled = true;
+
+            // Prepare a complete message including payment
+            let finalMessage = message;
+            if (selectedNurse) {
+                finalMessage += ` [Selected Nurse: ${selectedNurse}]`;
+            }
+            if (p_amount !== '0' && p_method !== '') {
+                finalMessage += ` [Payment: ${p_amount} BDT via ${p_method}]`;
+            }
+
+            // payload data creation
+            const payload = {
+                name: name,
+                email: email,
+                phone: phone,
+                service_needed: subService || mainService,
+                message: finalMessage,
+                selected_nurse: selectedNurse || null
+            };
+
+            try {
+                const response = await fetch(`${API}/api/contact-messages`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                // Check the response properly
+                if (!response.ok) {
+                    let errorMsg = `HTTP ${response.status}`;
+                    try {
+                        const errorData = await response.json();
+                        errorMsg = errorData.error || errorMsg;
+                    } catch(e) {}
+                    throw new Error(errorMsg);
+                }
+
+                const result = await response.json();
+                alert("Successful! Please contact the nurse's number now, your information has been reached by the admin and nurse.");
+                
+                // Saving data as backup in local storage as well
+                saveContactMessage({
+                    ...payload,
+                    amount: p_amount,
+                    payment_method: p_method,
+                    created_at: new Date().toISOString()
+                });
+
+                // Form reset
+                form.reset();
+                const subWrapper = document.getElementById('subServiceWrapper');
+                const nurseWrapper = document.getElementById('nurseTableWrapper');
+                if (subWrapper) subWrapper.style.display = "none";
+                if (nurseWrapper) nurseWrapper.style.display = "none";
+                
+            } catch (err) {
+                console.error("Network Error:", err);
+                alert('Unable to connect to the server or data was not submitted. Please try again.');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
     });
 
-    // Save message to localStorage
-    function saveContactMessage(message) {
-      // Get existing messages from localStorage
-      const existingMessages = JSON.parse(localStorage.getItem('carelink_contact_messages') || '[]');
-
-      // Add new message
-      existingMessages.push(message);
-
-      // Save back to localStorage
-      localStorage.setItem('carelink_contact_messages', JSON.stringify(existingMessages));
-
-      console.log('Message saved:', message);
+    // 6. Function to save data to local storage
+    function saveContactMessage(messageObj) {
+        try {
+            const existingMessages = JSON.parse(localStorage.getItem('carelink_contact_messages') || '[]');
+            // Creating a unique ID
+            const newId = existingMessages.length > 0 ? Math.max(...existingMessages.map(m => m.id || 0)) + 1 : 1;
+            const finalObj = {
+                id: newId,
+                ...messageObj,
+                status: 'new',
+                created_at: messageObj.created_at || new Date().toISOString()
+            };
+            existingMessages.push(finalObj);
+            localStorage.setItem('carelink_contact_messages', JSON.stringify(existingMessages));
+            console.log('Message saved to localStorage:', finalObj);
+        } catch(e) {
+            console.warn("localStorage save failed:", e);
+        }
     }
+
   </script>
 </body>
 

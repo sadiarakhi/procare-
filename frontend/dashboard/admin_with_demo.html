@@ -567,10 +567,53 @@
         padding: 1rem;
       }
     }
+    .footer {
+  background: #1a1a2e;
+  color: white;
+  padding: 60px 0 30px;
+}
+
+.footer-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.footer-links a {
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 8px;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+.social-links a {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  transition: 0.3s;
+}
+
+.social-links a:hover {
+  background: #2563eb;
+  transform: translateY(-3px);
+}
+
   </style>
 </head>
 
 <body>
+  
   <div class="sidebar" id="sidebar">
     <div class="sidebar-brand">
       <a href="#" class="brand-link">
@@ -591,6 +634,13 @@
           Users
         </a>
       </div>
+      <div class="nav-item">
+        <a href="#" class="nav-link" onclick="showSection('services')">
+          <i class="fas fa-hand-holding-medical"></i>
+          Services
+        </a>
+      </div>
+      
       <div class="nav-item">
         <a href="#" class="nav-link" onclick="showSection('appointments')">
           <i class="fas fa-calendar-check"></i>
@@ -633,8 +683,44 @@
       </div>
     </nav>
   </div>
+    <body>
+
+
 
   <div class="main-content">
+    <div style="background-color: #8b5cf6; padding: 10px 20px; color: white;">
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+        
+        <div class="d-flex align-items-center">
+            <span style="font-size: 1.4rem; font-weight: bold; color: white; text-decoration: none;">
+                <i class="fas fa-heart-pulse me-2"></i>CareLink
+            </span>
+        </div>
+
+        <div class="d-none d-lg-flex align-items-center" style="gap: 20px;">
+            <a href="#" style="color: white; text-decoration: none; font-size: 0.9rem;">Home</a>
+            <a href="services.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Services</a>
+            <a href="pricing.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Pricing Plan</a>
+            <a href="service-area.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Service Area</a>
+            <a href="gallery.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Gallery</a>
+            <a href="about.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">About Us</a>
+            <a href="pages/blog.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Blog</a>
+            <a href="oxygen.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Oxygen Cylinder</a>
+            <a href="contact.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Contact Us</a>
+        </div>
+
+        <div>
+            <a href="pages/register.html" class="btn btn-outline-light btn-sm" style="border-radius: 20px; padding: 5px 20px;">Login</a>
+        </div>
+
+    </div>
+</div>
+<div style="background: linear-gradient(135deg, #7c3aed, #db2777); color: white; padding: 30px; border-radius: 15px; margin: 20px;">
+    <h1 style="font-weight: bold; margin-bottom: 10px; font-size: 2.2rem;">Welcome, Admin!</h1>
+    <p style="font-size: 1rem; opacity: 0.9; margin: 0;">
+        Admin Dashboard - Manage users, monitor appointments, oversee payments, and handle site settings from here.
+    </p>
+</div>
     <div class="topbar">
       <div class="topbar-left">
         <button class="btn btn-link d-lg-none" onclick="toggleSidebar()">
@@ -656,6 +742,7 @@
 
     <div class="content-area">
       <div id="dashboardSection">
+       
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-header">
@@ -750,6 +837,47 @@
           </div>
         </div>
       </div>
+     <div id="servicesSectionWrapper">
+    
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h5 class="mb-3">Add Service</h5>
+
+            <select class="form-control mb-2" id="adminMainService" onchange="handleAdminServiceChange()">
+              <option value="">Select Service</option>
+              <option value="home-care">Home Care Services</option>
+              <option value="skilled-nursing">Skilled Nursing</option>
+              <option value="rehabilitation">Rehabilitation Services</option>
+              <option value="palliative">Palliative Care</option>
+              <option value="oxygen">Oxygen Cylinder Services</option>
+              <option value="24-7">24/7 Home Care</option>
+              <option value="family-support">Family Support</option>
+            </select>
+
+            <div id="adminSubServiceWrapper" style="display:none;">
+              <label class="small text-muted">Select Specific Plan:</label>
+              <select class="form-control mb-2" id="adminSubService"></select>
+            </div>
+
+            <div id="adminNurseWrapper" style="display:none;">
+              <h6 class="mt-3">Available Nurse List</h6>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>Nurse Name</th>
+                    <th>Contact</th>
+                    <th>Service</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminNurseList"></tbody>
+              </table>
+            </div>
+        </div>
+    </div>
+    
+</div>
 
       <div class="dashboard-card hidden" id="appointmentsSection">
         <div class="card-header">
@@ -1138,149 +1266,182 @@
       </div>
     </div>
   </div>
+   <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4">
+          <div class="footer-brand">
+            <i class="fas fa-heart-pulse me-2"></i>CareLink
+          </div>
+          <p class="mb-4">
+            Providing compassionate healthcare services with dignity, respect,
+            and personalized attention for over 15 years.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="mb-3">Services</h5>
+          <div class="footer-links">
+            <a href="services (2).html">Home Care</a>
+            <a href="services (2).html">Skilled Nursing</a>
+            <a href="services (2).html">Rehabilitation</a>
+            <a href="services (2).html">Palliative Care</a>
+            <a href="services (2).html">Family Support</a>
+            <a href="oxygen-cylinder.html">Oxygen Cylinder</a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h5 class="mb-3">Company</h5>
+          <div class="footer-links">
+            <a href="about.html">About Us</a>
+            <a href="#">Our Team</a>
+            <a href="#">Careers</a>
+            <a href="#">News</a>
+            <a href="pages/blog.html">Blog</a>
+          </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+          <h5 class="mb-3">Contact Info</h5>
+          <div class="footer-links">
+            <a href="tel:+8801234567890"><i class="fas fa-phone me-2"></i>+880 1234-567890</a>
+            <a href="mailto:info@carelink.com"><i class="fas fa-envelope me-2"></i>info@carelink.com</a>
+            <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Dhaka, Bangladesh</a>
+            <a href="#"><i class="fas fa-clock me-2"></i>24/7 Available</a>
+          </div>
+        </div>
+      </div>
+      <hr style="border-color: rgba(255, 255, 255, 0.1)" />
+      <div class="row">
+        <div class="col-md-6">
+          <p class="mb-0">&copy; 2025 CareLink. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <p class="mb-0">Privacy Policy | Terms of Service</p>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
   <script>
     const API_BASE_URL = "http://localhost:5000/api";
-    
-    let currentUser = null;
-    // ২. মডাল ইনিশিয়ালাইজেশন 
-    const customModal = new bootstrap.Modal(document.getElementById('customModal'), {
-        backdrop: 'static'
-    });
-    
-    // Demo Data (fallback if API not available)
-    const demoData = {
-      users: [
-        { id: 1, name: 'Alice Patient', email: 'alice@example.com', role: 'patient', status: 'active' },
-        { id: 2, name: 'Nina Nurse', email: 'nina@example.com', role: 'nurse', status: 'active' },
-        { id: 3, name: 'Admin User', email: 'admin@example.com', role: 'admin', status: 'active' }
-      ],
-      appointments: [
-        { id: 101, patient_name: 'Alice Patient', nurse_name: 'Nina Nurse', status: 'pending', appointment_date: '2025-09-18 10:00' },
-        { id: 102, patient_name: 'Bob Patient', nurse_name: 'Unassigned', status: 'approved', appointment_date: '2025-09-19 15:00' }
-      ],
-      payments: [
-        { id: 201, patient_name: 'Alice Patient', amount: 50, status: 'paid', payment_date: '2025-09-16' },
-        { id: 202, patient_name: 'Bob Patient', amount: 75, status: 'pending', payment_date: '2025-09-17' }
-      ],
-      blogs: [
-        { id: 301, title: 'Welcome to CareLink', author_name: 'Admin User', category: 'General', excerpt: 'Intro...', status: 'published', created_at: '2025-09-15' },
-        { id: 302, title: 'Health Tips', author_name: 'Nina Nurse', category: 'Wellness', excerpt: 'Tips...', status: 'draft', created_at: '2025-09-14' }
-      ]
-    };
 
-    const quillContent = new Quill("#blogContentEditor", {
-      theme: "snow",
-      modules: {
-        toolbar: [
-          [{ header: [1, 2, 3, false] }],
-          ["bold", "italic", "underline"],
-          ["link", "image"],
-          [{ list: "ordered" }, { list: "bullet" }],
-        ],
-      },
-    });
-    const quillFullContent = new Quill("#blogFullContentEditor", {
-      theme: "snow",
-      modules: {
-        toolbar: [
-          [{ header: [1, 2, 3, false] }],
-          ["bold", "italic", "underline"],
-          ["link", "image"],
-          [{ list: "ordered" }, { list: "bullet" }],
-        ],
-      },
-    });
+let currentUser = null;
+const customModal = new bootstrap.Modal(document.getElementById('customModal'), {
+    backdrop: 'static'
+});
 
-    quillContent.on("text-change", () => {
-      document.getElementById("blogContent").value =
-        quillContent.root.innerHTML;
-    });
-    quillFullContent.on("text-change", () => {
-      document.getElementById("blogFullContent").value =
-        quillFullContent.root.innerHTML;
-    });
+// ======================= Demo data =======================
+const demoData = {
+  users: [
+    { id: 1, name: 'Alice Patient', email: 'alice@example.com', role: 'patient', status: 'active' },
+    { id: 2, name: 'Nina Nurse', email: 'nina@example.com', role: 'nurse', status: 'active' },
+    { id: 3, name: 'Admin User', email: 'admin@example.com', role: 'admin', status: 'active' }
+  ],
+  appointments: [
+    { id: 101, patient_name: 'Alice Patient', nurse_name: 'Nina Nurse', status: 'pending', appointment_date: '2025-09-18 10:00' },
+    { id: 102, patient_name: 'Bob Patient', nurse_name: 'Unassigned', status: 'approved', appointment_date: '2025-09-19 15:00' }
+  ],
+  payments: [
+    { id: 201, patient_name: 'Alice Patient', amount: 50, status: 'paid', payment_date: '2025-09-16' },
+    { id: 202, patient_name: 'Bob Patient', amount: 75, status: 'pending', payment_date: '2025-09-17' }
+  ],
+  blogs: [
+    { id: 301, title: 'Welcome to CareLink', author_name: 'Admin User', category: 'General', excerpt: 'Intro...', status: 'published', created_at: '2025-09-15' },
+    { id: 302, title: 'Health Tips', author_name: 'Nina Nurse', category: 'Wellness', excerpt: 'Tips...', status: 'draft', created_at: '2025-09-14' }
+  ]
+};
 
-    
+// ======================= Quill Editors =======================
+const quillContent = new Quill("#blogContentEditor", {
+  theme: "snow",
+  modules: {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline"],
+      ["link", "image"],
+      [{ list: "ordered" }, { list: "bullet" }],
+    ],
+  },
+});
+const quillFullContent = new Quill("#blogFullContentEditor", {
+  theme: "snow",
+  modules: {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline"],
+      ["link", "image"],
+      [{ list: "ordered" }, { list: "bullet" }],
+    ],
+  },
+});
 
-    document.getElementById("uploadImage").addEventListener("change", () => {
-      document
-        .getElementById("imageUploadContainer")
-        .classList.remove("hidden");
-      document
-        .getElementById("gradientInputContainer")
-        .classList.add("hidden");
-    });
-    document
-      .getElementById("selectGradient")
-      .addEventListener("change", () => {
-        document
-          .getElementById("imageUploadContainer")
-          .classList.add("hidden");
-        document
-          .getElementById("gradientInputContainer")
-          .classList.remove("hidden");
+quillContent.on("text-change", () => {
+  document.getElementById("blogContent").value = quillContent.root.innerHTML;
+});
+quillFullContent.on("text-change", () => {
+  document.getElementById("blogFullContent").value = quillFullContent.root.innerHTML;
+});
+
+document.getElementById("uploadImage").addEventListener("change", () => {
+  document.getElementById("imageUploadContainer").classList.remove("hidden");
+  document.getElementById("gradientInputContainer").classList.add("hidden");
+});
+document.getElementById("selectGradient").addEventListener("change", () => {
+  document.getElementById("imageUploadContainer").classList.add("hidden");
+  document.getElementById("gradientInputContainer").classList.remove("hidden");
+});
+
+// ======================= Fetch with Auth (and JSON error handling) =======================
+async function fetchWithAuth(url, options = {}) {
+  const token = localStorage.getItem("token");
+  if (!options.headers) options.headers = {};
+  options.headers["Authorization"] = `Bearer ${token}`;
+  try {
+    const response = await fetch(url, options);
+    if (response.status === 401 || response.status === 403) {
+      showModal("Error", "You are not authorized. Please log in again.", () => {
+        window.location.href = "/login.html";
       });
-
-    async function fetchWithAuth(url, options = {}) {
-      const token = localStorage.getItem("token");
-      if (!options.headers) options.headers = {};
-      options.headers["Authorization"] = `Bearer ${token}`;
-      try {
-        const response = await fetch(url, options);
-        if (response.status === 401 || response.status === 403) {
-          showModal(
-            "Error",
-            "You are not authorized. Please log in again.",
-            () => {
-              window.location.href = "/login.html";
-            }
-          );
-          throw new Error("Unauthorized");
-        }
-        return response;
-      } catch (error) {
-        console.error("API request failed:", error);
-        throw error;
-      }
+      throw new Error("Unauthorized");
     }
+    // Before parsing the JSON, check if the response is correct.
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response;
+  } catch (error) {
+    console.error("API request failed:", error);
+    throw error;
+  }
+}
 
-    function toggleSidebar() {
-      document.getElementById("sidebar").classList.toggle("show");
-    }
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("show");
+}
 
-    function showSection(section) {
-  // ১. সব কার্ড হাইড করা
+// ======================= Show section =======================
+function showSection(section) {
   document.querySelectorAll(".dashboard-card, #dashboardSection").forEach((el) => {
     el.classList.add("hidden");
   });
-
-  // ২. নির্দিষ্ট সেকশনটি দেখানো
+  if (document.getElementById("servicesSectionWrapper")) {
+    document.getElementById("servicesSectionWrapper").style.display = (section === 'services') ? 'block' : 'none';
+  }
   const targetSection = document.getElementById(`${section}Section`);
-  if (targetSection) {
-    targetSection.classList.remove("hidden");
-  }
-
-  // ৩. নেভিগেশন লিংকগুলোর একটিভ ক্লাস ম্যানেজ করা
-  document.querySelectorAll(".nav-link").forEach((el) => {
-    el.classList.remove("active");
-  });
-
-  // এই অংশটি এরর আটকাতে সাহায্য করবে
+  if (targetSection) targetSection.classList.remove("hidden");
+  document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
   const activeLink = document.querySelector(`.nav-link[onclick*="showSection('${section}')"]`);
-  if (activeLink) {
-    activeLink.classList.add("active");
-  }
-
-  // ৪. মোবাইল সাইডবার বন্ধ করা
+  if (activeLink) activeLink.classList.add("active");
   if (window.innerWidth <= 768) {
     const sidebar = document.getElementById("sidebar");
     if (sidebar) sidebar.classList.remove("show");
   }
-
-  // ৫. সেকশন অনুযায়ী ফাংশন কল করা (Clean approach)
   switch (section) {
     case "reports": loadReports(); break;
     case "users": loadUsers(); break;
@@ -1292,830 +1453,539 @@
     case "notifications": loadNotifications(); break;
   }
 }
-    async function loadDashboardStats() {
+
+// ======================= Dashboard Status =======================
+async function loadDashboardStats() {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/dashboard/stats`);
+    const stats = await response.json();
+    document.getElementById("totalUsers").textContent = stats.totalUsers;
+    document.getElementById("totalAppointments").textContent = stats.totalAppointments;
+    document.getElementById("pendingAppointments").textContent = stats.pendingAppointments;
+    document.getElementById("totalNurses").textContent = stats.totalNurses;
+    document.getElementById("totalBlogs").textContent = stats.totalBlogs;
+  } catch (err) {
+    console.error("Error loading dashboard stats:", err);
+    document.getElementById("totalUsers").textContent = demoData.users.length;
+    document.getElementById("totalAppointments").textContent = demoData.appointments.length;
+    document.getElementById("pendingAppointments").textContent = demoData.appointments.filter(a => a.status === 'pending').length;
+    document.getElementById("totalNurses").textContent = demoData.users.filter(u => u.role === 'nurse').length;
+    document.getElementById("totalBlogs").textContent = demoData.blogs.length;
+  }
+}
+
+// ======================= User management =======================
+async function loadUsers(searchTerm = "") {
+  const tbody = document.getElementById("tblUsers");
+  tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></td></tr>';
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/users`);
+    const users = await response.json();
+    renderUsers(users, searchTerm);
+  } catch (err) {
+    console.error("Error loading users:", err);
+    renderUsers(demoData.users, searchTerm);
+  }
+}
+
+function renderUsers(users, searchTerm) {
+  const tbody = document.getElementById("tblUsers");
+  const filteredUsers = users.filter(user =>
+    user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    user.email.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+  tbody.innerHTML = "";
+  if (filteredUsers.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No users found</td></tr>';
+    return;
+  }
+  filteredUsers.forEach(user => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${user.id}</td>
+      <td>${user.name}</td>
+      <td>${user.email}</td>
+      <td><span class="role-badge ${user.role}">${user.role}</span></td>
+      <td><span class="status-badge ${user.status}">${user.status}</span></td>
+      <td>
+        <button class="action-btn toggle" onclick="toggleUserStatus(${user.id})">Toggle Status</button>
+        <button class="action-btn delete" onclick="deleteUser(${user.id})">Delete</button>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function toggleUserStatus(userId) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/users/${userId}`);
+    const user = await response.json();
+    const newStatus = user.status === "active" ? "inactive" : "active";
+    await fetchWithAuth(`${API_BASE_URL}/users/${userId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: newStatus }),
+    });
+    loadUsers(document.getElementById("userSearchInput").value);
+    loadDashboardStats();
+  } catch (err) {
+    console.error("Error toggling user status:", err);
+    showModal("Error", "Failed to toggle user status");
+  }
+}
+
+async function deleteUser(userId) {
+  showModal("Confirm Delete", "Are you sure you want to delete this user?", async () => {
+    try {
+      await fetchWithAuth(`${API_BASE_URL}/users/${userId}`, { method: "DELETE" });
+      loadUsers(document.getElementById("userSearchInput").value);
+      loadDashboardStats();
+      customModal.hide();
+    } catch (err) {
+      console.error("Error deleting user:", err);
+      showModal("Error", "Failed to delete user");
+    }
+  });
+}
+
+async function createUser() {
+  showModal("Create User", "", async () => {
+    const form = document.getElementById("createUserForm");
+    if (form.checkValidity()) {
+      const userData = {
+        name: document.getElementById("userName").value,
+        email: document.getElementById("userEmail").value,
+        password: document.getElementById("userPassword").value,
+        role: document.getElementById("userRole").value,
+      };
       try {
-        const response = await fetchWithAuth(
-          `${API_BASE_URL}/dashboard/stats`
-        );
-        const stats = await response.json();
-        document.getElementById("totalUsers").textContent = stats.totalUsers;
-        document.getElementById("totalAppointments").textContent =
-          stats.totalAppointments;
-        document.getElementById("pendingAppointments").textContent =
-          stats.pendingAppointments;
-        document.getElementById("totalNurses").textContent =
-          stats.totalNurses;
-        document.getElementById("totalBlogs").textContent = stats.totalBlogs;
+        const response = await fetch(`${API_BASE_URL}/users`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData),
+        });
+        const data = await response.json();
+        if (response.ok) {
+          alert(`User Created Successfully!\nName: ${userData.name}\nEmail: ${userData.email}\nRole: ${userData.role}`);
+          document.getElementById("userName").value = "";
+          document.getElementById("userEmail").value = "";
+          document.getElementById("userPassword").value = "";
+          loadUsers();
+          loadDashboardStats();
+          customModal.hide();
+        } else {
+          alert("❌ Error: " + data.error);
+        }
       } catch (err) {
-        console.error("Error loading dashboard stats:", err);
-        // Use demo data as fallback
-        document.getElementById("totalUsers").textContent = demoData.users.length;
-        document.getElementById("totalAppointments").textContent = demoData.appointments.length;
-        document.getElementById("pendingAppointments").textContent =
-          demoData.appointments.filter(a => a.status === 'pending').length;
-        document.getElementById("totalNurses").textContent =
-          demoData.users.filter(u => u.role === 'nurse').length;
-        document.getElementById("totalBlogs").textContent = demoData.blogs.length;
+        alert("❌ Network Error: " + err.message);
+      }
+    } else {
+      form.reportValidity();
+    }
+  }, false, "createUserForm");
+}
+
+// ======================= Appointment =======================
+async function loadAppointments() {
+  const tbody = document.getElementById("tblAppointments");
+  tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Loading...</td></tr>';
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/appointments`);
+    const appointments = await response.json();
+    renderAppointments(appointments);
+  } catch (err) {
+    console.error("Error loading appointments:", err);
+    renderAppointments(demoData.appointments);
+  }
+}
+
+function renderAppointments(appointments) {
+  const tbody = document.getElementById("tblAppointments");
+  tbody.innerHTML = "";
+  if (appointments.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No appointments found</td></tr>';
+    return;
+  }
+  appointments.forEach(appt => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${appt.id}</td>
+      <td>${appt.patient_name || "Unknown"}</td>
+      <td>${appt.nurse_name || "Unassigned"}</td>
+      <td><span class="status-badge ${appt.status}">${appt.status}</span></td>
+      <td>${new Date(appt.appointment_date).toLocaleString()}</td>
+      <td>
+        ${appt.status === "pending" ? `<button class="action-btn approve" onclick="approveAppointment(${appt.id})">Approve</button>` : ""}
+        <button class="action-btn reschedule" onclick="rescheduleAppointment(${appt.id})">Reschedule</button>
+        <button class="action-btn cancel" onclick="cancelAppointment(${appt.id})">Cancel</button>
+        ${appt.status === "unassigned" ? `<button class="action-btn assign" onclick="assignNurse(${appt.id})">Assign Nurse</button>` : ""}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function approveAppointment(appointmentId) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/appointments/${appointmentId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "approved" }),
+    });
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.error || "Server responded with an error");
+    }
+    alert("Appointment Approved!");
+    loadAppointments();
+    loadDashboardStats();
+  } catch (err) {
+    console.error("Error approving appointment:", err);
+    showModal("Error", "Failed to approve appointment: " + err.message);
+  }
+}
+
+async function rescheduleAppointment(appointmentId) {
+  showModal("Reschedule Appointment", "Enter new date and time (YYYY-MM-DD HH:MM:SS):", async () => {
+    const newDate = document.getElementById("modalInput").value;
+    if (newDate) {
+      try {
+        await fetchWithAuth(`${API_BASE_URL}/appointments/${appointmentId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ appointment_date: newDate, status: "rescheduled" }),
+        });
+        loadAppointments();
+        loadDashboardStats();
+        customModal.hide();
+      } catch (err) {
+        console.error("Error rescheduling appointment:", err);
+        showModal("Error", "Failed to reschedule appointment");
       }
     }
+  }, true);
+}
 
-    async function loadUsers(searchTerm = "") {
-      const tbody = document.getElementById("tblUsers");
-      tbody.innerHTML =
-        '<tr><td colspan="6" class="empty-state"><i class="fas fa-users"></i><p>Loading users...</p></td></tr>';
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/users`);
-        const users = await response.json();
-        renderUsers(users, searchTerm);
-      } catch (err) {
-        console.error("Error loading users:", err);
-        renderUsers(demoData.users, searchTerm);
-      }
-    }
-
-    function renderUsers(users, searchTerm) {
-      const tbody = document.getElementById("tblUsers");
-      const filteredUsers = users.filter(
-        (user) =>
-          user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-          user.email.toLowerCase().includes(searchTerm.toLowerCase())
-      );
-      tbody.innerHTML = "";
-      if (filteredUsers.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-              <td colspan="6" class="empty-state">
-                <i class="fas fa-users"></i>
-                <p>No users found</p>
-              </td>
-            </tr>`;
-        return;
-      }
-      filteredUsers.forEach((user) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>${user.id}</td>
-            <td>${user.name}</td>
-            <td>${user.email}</td>
-            <td><span class="role-badge ${user.role}">${user.role}</span></td>
-            <td><span class="status-badge ${user.status}">${user.status}</span></td>
-            <td>
-              <button class="action-btn toggle" onclick="toggleUserStatus(${user.id})">
-                Toggle Status
-              </button>
-              <button class="action-btn delete" onclick="deleteUser(${user.id})">
-                Delete
-              </button>
-            </td>`;
-        tbody.appendChild(tr);
+async function cancelAppointment(appointmentId) {
+  showModal("Confirm Cancel", "Are you sure you want to cancel this appointment?", async () => {
+    try {
+      await fetchWithAuth(`${API_BASE_URL}/appointments/${appointmentId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "cancelled" }),
       });
+      loadAppointments();
+      loadDashboardStats();
+      customModal.hide();
+    } catch (err) {
+      console.error("Error cancelling appointment:", err);
+      showModal("Error", "Failed to cancel appointment");
     }
+  });
+}
 
-    async function loadAppointments() {
-      const tbody = document.getElementById("tblAppointments");
-      tbody.innerHTML =
-        '<tr><td colspan="6" class="empty-state"><i class="fas fa-calendar-alt"></i><p>Loading appointments...</p></td></tr>';
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/appointments`);
-        const appointments = await response.json();
-        renderAppointments(appointments);
-      } catch (err) {
-        console.error("Error loading appointments:", err);
-        renderAppointments(demoData.appointments);
+async function assignNurse(appointmentId) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/users`);
+    const users = await response.json();
+    const nurses = users.filter(u => u.role === "nurse" && u.status === "active");
+    const nurseSelect = document.getElementById("nurseSelect");
+    nurseSelect.innerHTML = nurses.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+    showModal("Assign Nurse", "", async () => {
+      const selectedNurseId = nurseSelect.value;
+      if (selectedNurseId) {
+        try {
+          await fetchWithAuth(`${API_BASE_URL}/appointments/${appointmentId}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nurse_id: selectedNurseId, status: "pending" }),
+          });
+          loadAppointments();
+          loadDashboardStats();
+          customModal.hide();
+        } catch (err) {
+          console.error("Error assigning nurse:", err);
+          showModal("Error", "Failed to assign nurse");
+        }
       }
-    }
+    }, false, "assignNurseForm");
+  } catch (err) {
+    console.error("Error loading nurses:", err);
+    showModal("Error", "Failed to load nurses");
+  }
+}
 
-    function renderAppointments(appointments) {
-      const tbody = document.getElementById("tblAppointments");
-      tbody.innerHTML = "";
-      if (appointments.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-              <td colspan="6" class="empty-state">
-                <i class="fas fa-calendar-alt"></i>
-                <p>No appointments found</p>
-              </td>
-            </tr>`;
-        return;
-      }
-      appointments.forEach((appt) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>${appt.id}</td>
-            <td>${appt.patient_name || "Unknown"}</td>
-            <td>${appt.nurse_name || "Unassigned"}</td>
-            <td><span class="status-badge ${appt.status}">${appt.status
-          }</span></td>
-            <td>${new Date(appt.appointment_date).toLocaleString()}</td>
-            <td>
-              ${appt.status === "pending"
-            ? `<button class="action-btn approve" onclick="approveAppointment(${appt.id})">Approve</button>`
-            : ""
-          }
-              <button class="action-btn reschedule" onclick="rescheduleAppointment(${appt.id
-          })">Reschedule</button>
-              <button class="action-btn cancel" onclick="cancelAppointment(${appt.id
-          })">Cancel</button>
-              ${appt.status === "unassigned"
-            ? `<button class="action-btn assign" onclick="assignNurse(${appt.id})">Assign Nurse</button>`
-            : ""
-          }
-            </td>`;
-        tbody.appendChild(tr);
-      });
-    }
-    async function loadPayments() {
+// ======================= Payment (one time) =======================
+async function loadPayments() {
+  const tableBody = document.getElementById("paymentsTableBody");
+  if (!tableBody) return;
+  tableBody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
   try {
     const response = await fetchWithAuth(`${API_BASE_URL}/payments`);
     const payments = await response.json();
     renderPayments(payments);
   } catch (err) {
     console.error("Error loading payments:", err);
-    renderPayments(demoData.payments); // সার্ভার এরর হলে ডেমো ডাটা দেখাবে
+    renderPayments(demoData.payments);
   }
 }
 
 function renderPayments(payments) {
-  const tableBody = document.getElementById("paymentsTableBody"); 
+  const tableBody = document.getElementById("paymentsTableBody");
   if (!tableBody) return;
-  
   tableBody.innerHTML = "";
-  
   if (payments.length === 0) {
-    tableBody.innerHTML = `<tr><td colspan="5" class="empty-state"><i class="fas fa-money-bill-wave"></i><p>No payments found</p></td></tr>`;
+    tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No payments found</td></tr>';
     return;
   }
-
-  payments.forEach((p) => {
-    // স্ট্যাটাস Unknown হলে PAID দেখাবে এবং সবুজ কালার (paid ক্লাস) দিবে
+  payments.forEach(p => {
     const pStatus = p.status ? p.status.toLowerCase() : 'pending';
     const displayStatus = pStatus === 'unknown' ? 'PAID' : pStatus.toUpperCase();
     const badgeClass = pStatus === 'unknown' ? 'paid' : pStatus;
-
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>#${p.id}</td>
       <td>${p.patient_name || p.patient_id || 'N/A'}</td>
       <td>$${p.amount}</td>
-      <td>
-        <span class="status-badge ${badgeClass}">
-          ${displayStatus}
-        </span>
-      </td>
+      <td><span class="status-badge ${badgeClass}">${displayStatus}</span></td>
       <td>${p.payment_date || (p.created_at ? new Date(p.created_at).toLocaleDateString() : '---')}</td>
     `;
-    tableBody.appendChild(tr); 
+    tableBody.appendChild(tr);
   });
 }
 
-    async function loadPayments() {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/payments`);
-        const payments = await response.json();
-        renderPayments(payments);
-      } catch (err) {
-        console.error("Error loading payments:", err);
-        renderPayments(demoData.payments);
-      }
-    }
+// ======================= Blog =======================
+async function loadBlogs(category = "") {
+  const tbody = document.getElementById("tblBlogs");
+  tbody.innerHTML = '<tr><td colspan="8" class="empty-state">Loading...</td></tr>';
+  try {
+    const url = category ? `${API_BASE_URL}/blogs?category=${encodeURIComponent(category)}` : `${API_BASE_URL}/blogs`;
+    const response = await fetchWithAuth(url);
+    const blogs = await response.json();
+    renderBlogs(blogs, category);
+  } catch (err) {
+    console.error("Error loading blogs:", err);
+    renderBlogs(demoData.blogs, category);
+  }
+}
 
-    function renderPayments(payments) {
-  // HTML অনুযায়ী সঠিক আইডি 'paymentsTableBody' ব্যবহার করা হয়েছে 
-  const tableBody = document.getElementById("paymentsTableBody"); 
-  tableBody.innerHTML = "";
-  
-  if (payments.length === 0) {
-    tableBody.innerHTML = `
-      <tr>
-        <td colspan="5" class="empty-state">
-          <i class="fas fa-money-bill-wave"></i>
-          <p>No payments found</p>
-        </td>
-      </tr>`;
+function renderBlogs(blogs, category) {
+  const tbody = document.getElementById("tblBlogs");
+  const filteredBlogs = category ? blogs.filter(blog => blog.category === category) : blogs;
+  tbody.innerHTML = "";
+  if (filteredBlogs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No blogs found</td></tr>';
     return;
   }
-
-  payments.forEach((p) => {
+  filteredBlogs.forEach(blog => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td>${p.id}</td>
-      <td>${p.patient_name || p.patient_id || 'N/A'}</td>
-      <td>$${p.amount}</td>
+      <td>${blog.id}</td>
+      <td>${blog.title}</td>
+      <td>${blog.author_name}</td>
+      <td>${blog.category || "N/A"}</td>
+      <td class="blog-content-preview">${blog.excerpt || "N/A"}</td>
+      <td><span class="status-badge ${blog.status}">${blog.status}</span></td>
+      <td>${new Date(blog.created_at).toLocaleString()}</td>
       <td>
-        <span class="status-badge ${p.status.toLowerCase()}">${p.status}</span>
-        ${p.status.toLowerCase() === 'unknown' ? 
-          `<button onclick="markAsPaid('${p.id}')" style="border:none; background:none; cursor:pointer; font-size: 1.1rem; margin-left: 5px;" title="Mark as Paid">✅</button>` : 
-          ''
-        }
+        <button class="action-btn view" onclick="viewBlog(${blog.id})">View</button>
+        <button class="action-btn edit" onclick="editBlog(${blog.id})">Edit</button>
+        <button class="action-btn delete" onclick="deleteBlog(${blog.id})">Delete</button>
       </td>
-      <td>${p.payment_date}</td>
     `;
-    tableBody.appendChild(tr); 
+    tbody.appendChild(tr);
   });
-    }
+}
 
-    async function loadBlogs(category = "") {
-      const tbody = document.getElementById("tblBlogs");
-      tbody.innerHTML =
-        '<tr><td colspan="8" class="empty-state"><i class="fas fa-blog"></i><p>Loading blogs...</p></td></tr>';
-      try {
-        const url = category
-          ? `${API_BASE_URL}/blogs?category=${encodeURIComponent(category)}`
-          : `${API_BASE_URL}/blogs`;
-        const response = await fetchWithAuth(url);
-        const blogs = await response.json();
-        renderBlogs(blogs, category);
-      } catch (err) {
-        console.error("Error loading blogs:", err);
-        renderBlogs(demoData.blogs, category);
-      }
-    }
+async function viewBlog(blogId) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/blogs/${blogId}`);
+    const blog = await response.json();
+    const isImage = blog.image && blog.image.startsWith("/uploads/");
+    const imageDisplay = isImage ? `<img src="${blog.image}" alt="Blog Image" class="image-preview" />` : `<div style="width:100px;height:50px;background:${blog.image};border-radius:5px;"></div>`;
+    showModal(blog.title, `
+      <p><strong>Content:</strong> ${blog.content}</p>
+      ${blog.fullContent ? `<p><strong>Full Content:</strong> ${blog.fullContent}</p>` : ""}
+      ${blog.excerpt ? `<p><strong>Excerpt:</strong> ${blog.excerpt}</p>` : ""}
+      ${blog.category ? `<p><strong>Category:</strong> ${blog.category}</p>` : ""}
+      <p><strong>Author:</strong> ${blog.author_name}</p>
+      <p><strong>Status:</strong> ${blog.status}</p>
+      ${blog.date ? `<p><strong>Date:</strong> ${blog.date}</p>` : ""}
+      <p><strong>Created:</strong> ${new Date(blog.created_at).toLocaleString()}</p>
+      ${blog.image ? `<p><strong>Image/Gradient:</strong> ${imageDisplay}</p>` : ""}
+    `, () => customModal.hide());
+  } catch (err) {
+    console.error("Error viewing blog:", err);
+    showModal("Error", "Failed to view blog");
+  }
+}
 
-    function renderBlogs(blogs, category) {
-      const tbody = document.getElementById("tblBlogs");
-      const filteredBlogs = category
-        ? blogs.filter(blog => blog.category === category)
-        : blogs;
-
-      tbody.innerHTML = "";
-      if (filteredBlogs.length === 0) {
-        tbody.innerHTML = `
-            <tr>
-              <td colspan="8" class="empty-state">
-                <i class="fas fa-blog"></i>
-                <p>No blogs found</p>
-              </td>
-            </tr>`;
-        return;
-      }
-      filteredBlogs.forEach((blog) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-            <td>${blog.id}</td>
-            <td>${blog.title}</td>
-            <td>${blog.author_name}</td>
-            <td>${blog.category || "N/A"}</td>
-            <td class="blog-content-preview">${blog.excerpt || "N/A"}</td>
-            <td><span class="status-badge ${blog.status}">${blog.status
-          }</span></td>
-            <td>${new Date(blog.created_at).toLocaleString()}</td>
-            <td>
-              <button class="action-btn view" onclick="viewBlog(${blog.id
-          })">View</button>
-              <button class="action-btn edit" onclick="editBlog(${blog.id
-          })">Edit</button>
-              <button class="action-btn delete" onclick="deleteBlog(${blog.id
-          })">Delete</button>
-            </td>`;
-        tbody.appendChild(tr);
-      });
-    }
-
-    async function toggleUserStatus(userId) {
-      try {
-        const response = await fetchWithAuth(
-          `${API_BASE_URL}/users/${userId}`
-        );
-        const user = await response.json();
-        const newStatus = user.status === "active" ? "inactive" : "active";
-        await fetchWithAuth(`${API_BASE_URL}/users/${userId}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: newStatus }),
-        });
-        loadUsers(document.getElementById("userSearchInput").value);
-        loadDashboardStats();
-      } catch (err) {
-        console.error("Error toggling user status:", err);
-        showModal("Error", "Failed to toggle user status");
-      }
-    }
-
-    async function deleteUser(userId) {
-      showModal(
-        "Confirm Delete",
-        "Are you sure you want to delete this user?",
-        async () => {
-          try {
-            await fetchWithAuth(`${API_BASE_URL}/users/${userId}`, {
-              method: "DELETE",
-            });
-            loadUsers(document.getElementById("userSearchInput").value);
-            loadDashboardStats();
-            customModal.hide();
-          } catch (err) {
-            console.error("Error deleting user:", err);
-            showModal("Error", "Failed to delete user");
-          }
+async function editBlog(blogId) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/blogs/${blogId}`);
+    const blog = await response.json();
+    const usersResponse = await fetchWithAuth(`${API_BASE_URL}/users`);
+    const users = await usersResponse.json();
+    const authors = users.filter(u => u.role === "admin" || u.role === "nurse");
+    document.getElementById("blogTitle").value = blog.title;
+    quillContent.root.innerHTML = blog.content;
+    quillFullContent.root.innerHTML = blog.fullContent || "";
+    document.getElementById("blogExcerpt").value = blog.excerpt || "";
+    document.getElementById("blogCategory").value = blog.category || "";
+    document.getElementById("blogDate").value = blog.date || "";
+    const authorSelect = document.getElementById("blogAuthor");
+    authorSelect.innerHTML = authors.map(u => `<option value="${u.id}" ${u.id === blog.author_id ? "selected" : ""}>${u.name}</option>`).join("");
+    document.getElementById("blogStatus").value = blog.status;
+    document.getElementById("blogImageFile").value = "";
+    document.getElementById("blogGradient").value = "";
+    const isImage = blog.image && blog.image.startsWith("/uploads/");
+    document.getElementById("uploadImage").checked = isImage;
+    document.getElementById("selectGradient").checked = !isImage;
+    document.getElementById("imageUploadContainer").classList.toggle("hidden", !isImage);
+    document.getElementById("gradientInputContainer").classList.toggle("hidden", isImage);
+    if (!isImage) document.getElementById("blogGradient").value = blog.image || "";
+    showModal("Edit Blog", "", async () => {
+      const form = document.getElementById("createBlogForm");
+      if (form.checkValidity()) {
+        const formData = new FormData();
+        formData.append("title", document.getElementById("blogTitle").value);
+        formData.append("content", quillContent.root.innerHTML);
+        formData.append("excerpt", document.getElementById("blogExcerpt").value || null);
+        formData.append("category", document.getElementById("blogCategory").value || null);
+        formData.append("fullContent", quillFullContent.root.innerHTML || null);
+        formData.append("date", document.getElementById("blogDate").value || null);
+        formData.append("author_id", document.getElementById("blogAuthor").value);
+        formData.append("status", document.getElementById("blogStatus").value);
+        const isImage = document.getElementById("uploadImage").checked;
+        if (isImage) {
+          const imageFile = document.getElementById("blogImageFile").files[0];
+          if (imageFile) formData.append("image", imageFile);
+        } else {
+          const gradient = document.getElementById("blogGradient").value;
+          if (gradient) formData.append("image", gradient);
         }
-      );
-    }
-
-    // async function approveAppointment(appointmentId) {
-    //   try {
-    //     await fetch(`${API_BASE_URL}/appointments/${appointmentId}`, {
-    //       method: "PATCH",
-    //       headers: { "Content-Type": "application/json" },
-    //       body: JSON.stringify({ status: "approved" }),
-    //     });
-    //     loadAppointments();
-    //     loadDashboardStats();
-    //   } catch (err) {
-    //     console.error("Error approving appointment:", err);
-    //     showModal("Error", "Failed to approve appointment");
-    //   }
-    // }
-    async function approveAppointment(appointmentId) {
-      try {
-        const response = await fetch(`${API_BASE_URL}/appointments/${appointmentId}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ status: "approved" }),
-        });
-
-        // Check if the server actually returned a 200 OK
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || "Server responded with an error");
+        try {
+          const response = await fetchWithAuth(`${API_BASE_URL}/blogs/${blogId}`, { method: "PUT", body: formData });
+          if (!response.ok) throw new Error((await response.json()).error || "Failed to update blog");
+          loadBlogs();
+          customModal.hide();
+        } catch (err) {
+          console.error("Error updating blog:", err);
+          showModal("Error", `Failed to update blog: ${err.message}`);
         }
+      } else form.reportValidity();
+    }, false, "createBlogForm");
+  } catch (err) {
+    console.error("Error loading blog:", err);
+    showModal("Error", "Failed to load blog");
+  }
+}
 
-        // If we reach here, it was successful
-        alert("Appointment Approved!");
-        loadAppointments();
-        loadDashboardStats();
-      } catch (err) {
-        console.error("Error approving appointment:", err);
-        showModal("Error", "Failed to approve appointment: " + err.message);
-      }
+async function deleteBlog(blogId) {
+  showModal("Confirm Delete", "Are you sure you want to delete this blog?", async () => {
+    try {
+      await fetchWithAuth(`${API_BASE_URL}/blogs/${blogId}`, { method: "DELETE" });
+      loadBlogs();
+      loadDashboardStats();
+      customModal.hide();
+    } catch (err) {
+      console.error("Error deleting blog:", err);
+      showModal("Error", "Failed to delete blog");
     }
+  });
+}
 
-    async function rescheduleAppointment(appointmentId) {
-      showModal(
-        "Reschedule Appointment",
-        "Enter new date and time (YYYY-MM-DD HH:MM:SS):",
-        async () => {
-          const newDate = document.getElementById("modalInput").value;
-          if (newDate) {
-            try {
-              await fetchWithAuth(
-                `${API_BASE_URL}/appointments/${appointmentId}`,
-                {
-                  method: "PATCH",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    appointment_date: newDate,
-                    status: "rescheduled",
-                  }),
-                }
-              );
-              loadAppointments();
-              loadDashboardStats();
-              customModal.hide();
-            } catch (err) {
-              console.error("Error rescheduling appointment:", err);
-              showModal("Error", "Failed to reschedule appointment");
-            }
-          }
-        },
-        true
-      );
-    }
-
-    async function cancelAppointment(appointmentId) {
-      showModal(
-        "Confirm Cancel",
-        "Are you sure you want to cancel this appointment?",
-        async () => {
-          try {
-            await fetchWithAuth(
-              `${API_BASE_URL}/appointments/${appointmentId}`,
-              {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: "cancelled" }),
-              }
-            );
-            loadAppointments();
-            loadDashboardStats();
-            customModal.hide();
-          } catch (err) {
-            console.error("Error cancelling appointment:", err);
-            showModal("Error", "Failed to cancel appointment");
-          }
+async function createBlog() {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/users`);
+    const users = await response.json();
+    const authors = users.filter(u => u.role === "admin" || u.role === "nurse");
+    const authorSelect = document.getElementById("blogAuthor");
+    authorSelect.innerHTML = authors.map(u => `<option value="${u.id}">${u.name}</option>`).join("");
+    document.getElementById("blogTitle").value = "";
+    quillContent.root.innerHTML = "";
+    quillFullContent.root.innerHTML = "";
+    document.getElementById("blogExcerpt").value = "";
+    document.getElementById("blogCategory").value = "";
+    document.getElementById("blogImageFile").value = "";
+    document.getElementById("blogGradient").value = "";
+    document.getElementById("blogDate").value = "";
+    document.getElementById("blogStatus").value = "draft";
+    document.getElementById("uploadImage").checked = true;
+    document.getElementById("imageUploadContainer").classList.remove("hidden");
+    document.getElementById("gradientInputContainer").classList.add("hidden");
+    showModal("Create Blog", "", async () => {
+      const form = document.getElementById("createBlogForm");
+      if (form.checkValidity()) {
+        const formData = new FormData();
+        formData.append("title", document.getElementById("blogTitle").value);
+        formData.append("content", quillContent.root.innerHTML);
+        formData.append("excerpt", document.getElementById("blogExcerpt").value || null);
+        formData.append("category", document.getElementById("blogCategory").value || null);
+        formData.append("fullContent", quillFullContent.root.innerHTML || null);
+        formData.append("date", document.getElementById("blogDate").value || null);
+        formData.append("author_id", document.getElementById("blogAuthor").value);
+        formData.append("status", document.getElementById("blogStatus").value);
+        const isImage = document.getElementById("uploadImage").checked;
+        if (isImage) {
+          const imageFile = document.getElementById("blogImageFile").files[0];
+          if (imageFile) formData.append("image", imageFile);
+        } else {
+          const gradient = document.getElementById("blogGradient").value;
+          if (gradient) formData.append("image", gradient);
         }
-      );
-    }
-
-    async function assignNurse(appointmentId) {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/users`);
-        const users = await response.json();
-        const nurses = users.filter(
-          (u) => u.role === "nurse" && u.status === "active"
-        );
-        const nurseSelect = document.getElementById("nurseSelect");
-        nurseSelect.innerHTML = nurses
-          .map((u) => `<option value="${u.id}">${u.name}</option>`)
-          .join("");
-        showModal(
-          "Assign Nurse",
-          "",
-          async () => {
-            const selectedNurseId = nurseSelect.value;
-            if (selectedNurseId) {
-              try {
-                await fetchWithAuth(
-                  `${API_BASE_URL}/appointments/${appointmentId}`,
-                  {
-                    method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                      nurse_id: selectedNurseId,
-                      status: "pending",
-                    }),
-                  }
-                );
-                loadAppointments();
-                loadDashboardStats();
-                customModal.hide();
-              } catch (err) {
-                console.error("Error assigning nurse:", err);
-                showModal("Error", "Failed to assign nurse");
-              }
-            }
-          },
-          false,
-          "assignNurseForm"
-        );
-      } catch (err) {
-        console.error("Error loading nurses:", err);
-        showModal("Error", "Failed to load nurses");
-      }
-    }
-
-    async function createUser() {
-      showModal(
-        "Create User",
-        "",
-        async () => {
-          const form = document.getElementById("createUserForm");
-          if (form.checkValidity()) {
-            const userData = {
-              name: document.getElementById("userName").value,
-              email: document.getElementById("userEmail").value,
-              password: document.getElementById("userPassword").value,
-              role: document.getElementById("userRole").value,
-            };
-            try {
-              const response = await fetch(`${API_BASE_URL}/users`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(userData),
-              });
-
-              const data = await response.json();
-
-              if (response.ok) {
-                alert(`✅ User Created Successfully!\nName: ${userData.name}\nEmail: ${userData.email}\nRole: ${userData.role}\nAdmin Created: Yes`);
-
-                // Clear form
-                document.getElementById("userName").value = "";
-                document.getElementById("userEmail").value = "";
-                document.getElementById("userPassword").value = "";
-
-                loadUsers();
-                loadDashboardStats();
-                customModal.hide();
-
-              } else {
-                alert("❌ Error: " + data.error);
-              }
-
-            } catch (err) {
-              alert("❌ Network Error: " + err.message);
-            }
-          } else {
-            form.reportValidity();
-          }
-        },
-        false,
-        "createUserForm"
-      );
-    }
-    async function createBlog() {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/users`);
-        const users = await response.json();
-        const authors = users.filter(
-          (u) => u.role === "admin" || u.role === "nurse"
-        );
-        const authorSelect = document.getElementById("blogAuthor");
-        authorSelect.innerHTML = authors
-          .map((u) => `<option value="${u.id}">${u.name}</option>`)
-          .join("");
-        document.getElementById("blogTitle").value = "";
-        quillContent.root.innerHTML = "";
-        quillFullContent.root.innerHTML = "";
-        document.getElementById("blogExcerpt").value = "";
-        document.getElementById("blogCategory").value = "";
-        document.getElementById("blogImageFile").value = "";
-        document.getElementById("blogGradient").value = "";
-        document.getElementById("blogDate").value = "";
-        document.getElementById("blogStatus").value = "draft";
-        document.getElementById("uploadImage").checked = true;
-        document
-          .getElementById("imageUploadContainer")
-          .classList.remove("hidden");
-        document
-          .getElementById("gradientInputContainer")
-          .classList.add("hidden");
-        showModal(
-          "Create Blog",
-          "",
-          async () => {
-            const form = document.getElementById("createBlogForm");
-            if (form.checkValidity()) {
-              const formData = new FormData();
-              formData.append(
-                "title",
-                document.getElementById("blogTitle").value
-              );
-              formData.append("content", quillContent.root.innerHTML);
-              formData.append(
-                "excerpt",
-                document.getElementById("blogExcerpt").value || null
-              );
-              formData.append(
-                "category",
-                document.getElementById("blogCategory").value || null
-              );
-              formData.append(
-                "fullContent",
-                quillFullContent.root.innerHTML || null
-              );
-              formData.append(
-                "date",
-                document.getElementById("blogDate").value || null
-              );
-              formData.append(
-                "author_id",
-                document.getElementById("blogAuthor").value
-              );
-              formData.append(
-                "status",
-                document.getElementById("blogStatus").value
-              );
-              const isImage = document.getElementById("uploadImage").checked;
-              if (isImage) {
-                const imageFile =
-                  document.getElementById("blogImageFile").files[0];
-                if (imageFile) {
-                  formData.append("image", imageFile);
-                }
-              } else {
-                const gradient =
-                  document.getElementById("blogGradient").value;
-                if (gradient) {
-                  formData.append("image", gradient);
-                }
-              }
-              try {
-                const response = await fetchWithAuth(
-                  `${API_BASE_URL}/blogs`,
-                  {
-                    method: "POST",
-                    body: formData,
-                  }
-                );
-                if (!response.ok) {
-                  const errorData = await response.json();
-                  throw new Error(errorData.error || "Failed to create blog");
-                }
-                loadBlogs();
-                loadDashboardStats();
-                customModal.hide();
-              } catch (err) {
-                console.error("Error creating blog:", err);
-                showModal("Error", `Failed to create blog: ${err.message}`);
-              }
-            } else {
-              form.reportValidity();
-            }
-          },
-          false,
-          "createBlogForm"
-        );
-      } catch (err) {
-        console.error("Error loading authors:", err);
-        showModal("Error", "Failed to load authors");
-      }
-    }
-
-    async function editBlog(blogId) {
-      try {
-        const response = await fetchWithAuth(
-          `${API_BASE_URL}/blogs/${blogId}`
-        );
-        const blog = await response.json();
-        const usersResponse = await fetchWithAuth(`${API_BASE_URL}/users`);
-        const users = await usersResponse.json();
-        const authors = users.filter(
-          (u) => u.role === "admin" || u.role === "nurse"
-        );
-        document.getElementById("blogTitle").value = blog.title;
-        quillContent.root.innerHTML = blog.content;
-        quillFullContent.root.innerHTML = blog.fullContent || "";
-        document.getElementById("blogExcerpt").value = blog.excerpt || "";
-        document.getElementById("blogCategory").value = blog.category || "";
-        document.getElementById("blogDate").value = blog.date || "";
-        const authorSelect = document.getElementById("blogAuthor");
-        authorSelect.innerHTML = authors
-          .map(
-            (u) =>
-              `<option value="${u.id}" ${u.id === blog.author_id ? "selected" : ""
-              }>${u.name}</option>`
-          )
-          .join("");
-        document.getElementById("blogStatus").value = blog.status;
-        document.getElementById("blogImageFile").value = "";
-        document.getElementById("blogGradient").value = "";
-        const isImage = blog.image && blog.image.startsWith("/uploads/");
-        document.getElementById("uploadImage").checked = isImage;
-        document.getElementById("selectGradient").checked = !isImage;
-        document
-          .getElementById("imageUploadContainer")
-          .classList.toggle("hidden", !isImage);
-        document
-          .getElementById("gradientInputContainer")
-          .classList.toggle("hidden", isImage);
-        if (!isImage) {
-          document.getElementById("blogGradient").value = blog.image || "";
+        try {
+          const response = await fetchWithAuth(`${API_BASE_URL}/blogs`, { method: "POST", body: formData });
+          if (!response.ok) throw new Error((await response.json()).error || "Failed to create blog");
+          loadBlogs();
+          loadDashboardStats();
+          customModal.hide();
+        } catch (err) {
+          console.error("Error creating blog:", err);
+          showModal("Error", `Failed to create blog: ${err.message}`);
         }
-        showModal(
-          "Edit Blog",
-          "",
-          async () => {
-            const form = document.getElementById("createBlogForm");
-            if (form.checkValidity()) {
-              const formData = new FormData();
-              formData.append(
-                "title",
-                document.getElementById("blogTitle").value
-              );
-              formData.append("content", quillContent.root.innerHTML);
-              formData.append(
-                "excerpt",
-                document.getElementById("blogExcerpt").value || null
-              );
-              formData.append(
-                "category",
-                document.getElementById("blogCategory").value || null
-              );
-              formData.append(
-                "fullContent",
-                quillFullContent.root.innerHTML || null
-              );
-              formData.append(
-                "date",
-                document.getElementById("blogDate").value || null
-              );
-              formData.append(
-                "author_id",
-                document.getElementById("blogAuthor").value
-              );
-              formData.append(
-                "status",
-                document.getElementById("blogStatus").value
-              );
-              const isImage = document.getElementById("uploadImage").checked;
-              if (isImage) {
-                const imageFile =
-                  document.getElementById("blogImageFile").files[0];
-                if (imageFile) {
-                  formData.append("image", imageFile);
-                }
-              } else {
-                const gradient =
-                  document.getElementById("blogGradient").value;
-                if (gradient) {
-                  formData.append("image", gradient);
-                }
-              }
-              try {
-                const response = await fetchWithAuth(
-                  `${API_BASE_URL}/blogs/${blogId}`,
-                  {
-                    method: "PUT",
-                    body: formData,
-                  }
-                );
-                if (!response.ok) {
-                  const errorData = await response.json();
-                  throw new Error(errorData.error || "Failed to update blog");
-                }
-                loadBlogs();
-                customModal.hide();
-              } catch (err) {
-                console.error("Error updating blog:", err);
-                showModal("Error", `Failed to update blog: ${err.message}`);
-              }
-            } else {
-              form.reportValidity();
-            }
-          },
-          false,
-          "createBlogForm"
-        );
-      } catch (err) {
-        console.error("Error loading blog:", err);
-        showModal("Error", "Failed to load blog");
-      }
+      } else form.reportValidity();
+    }, false, "createBlogForm");
+  } catch (err) {
+    console.error("Error loading authors:", err);
+    showModal("Error", "Failed to load authors");
+  }
+}
+
+async function createSampleBlog() {
+  try {
+    const sampleBlog = {
+      title: "Sample Blog Post",
+      content: "<p>This is a sample blog post created for demonstration purposes.</p>",
+      excerpt: "A sample blog post for demonstration",
+      category: "General",
+      author_id: 1,
+      status: "published"
+    };
+    await fetchWithAuth(`${API_BASE_URL}/blogs`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(sampleBlog),
+    });
+    loadBlogs();
+    loadDashboardStats();
+    showModal("Success", "Sample blog created successfully");
+  } catch (err) {
+    console.error("Error creating sample blog:", err);
+    showModal("Error", "Failed to create sample blog");
+  }
+}
+
+// ======================= Nurse payment =======================
+async function loadNursePayments(status = 'all') {
+  try {
+    const payments = await fetchNursePayments(status);
+    const tbody = document.getElementById("tblNursePayments");
+    if (payments.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="empty-state">No ${status === 'all' ? '' : status} payments found</td></tr>`;
+      return;
     }
-
-    async function viewBlog(blogId) {
-      try {
-        const response = await fetchWithAuth(
-          `${API_BASE_URL}/blogs/${blogId}`
-        );
-        const blog = await response.json();
-        const isImage = blog.image && blog.image.startsWith("/uploads/");
-        const imageDisplay = isImage
-          ? `<img src="${blog.image}" alt="Blog Image" class="image-preview" />`
-          : `<div style="width: 100px; height: 50px; background: ${blog.image}; border-radius: 5px;"></div>`;
-        showModal(
-          blog.title,
-          `
-            <p><strong>Content:</strong> ${blog.content}</p>
-            ${blog.fullContent
-            ? `<p><strong>Full Content:</strong> ${blog.fullContent}</p>`
-            : ""
-          }
-            ${blog.excerpt
-            ? `<p><strong>Excerpt:</strong> ${blog.excerpt}</p>`
-            : ""
-          }
-            ${blog.category
-            ? `<p><strong>Category:</strong> ${blog.category}</p>`
-            : ""
-          }
-            <p><strong>Author:</strong> ${blog.author_name}</p>
-            <p><strong>Status:</strong> ${blog.status}</p>
-            ${blog.date ? `<p><strong>Date:</strong> ${blog.date}</p>` : ""}
-            <p><strong>Created:</strong> ${new Date(
-            blog.created_at
-          ).toLocaleString()}</p>
-            ${blog.image
-            ? `<p><strong>Image/Gradient:</strong> ${imageDisplay}</p>`
-            : ""
-          }
-            `,
-          () => {
-            customModal.hide();
-          }
-        );
-      } catch (err) {
-        console.error("Error viewing blog:", err);
-        showModal("Error", "Failed to view blog");
-      }
-    }
-
-    async function deleteBlog(blogId) {
-      showModal(
-        "Confirm Delete",
-        "Are you sure you want to delete this blog?",
-        async () => {
-          try {
-            await fetchWithAuth(`${API_BASE_URL}/blogs/${blogId}`, {
-              method: "DELETE",
-            });
-            loadBlogs();
-            loadDashboardStats();
-            customModal.hide();
-          } catch (err) {
-            console.error("Error deleting blog:", err);
-            showModal("Error", "Failed to delete blog");
-          }
-        }
-      );
-    }
-    async function loadNursePayments(status = 'all') {
-      try {
-        const payments = await fetchNursePayments(status);
-
-        const tbody = document.getElementById("tblNursePayments");
-
-        if (payments.length === 0) {
-          tbody.innerHTML = `
-        <tr>
-          <td colspan="7" class="empty-state">
-            <i class="fas fa-money-bill-wave"></i>
-            <p>No ${status === 'all' ? '' : status} payments found</p>
-          </td>
-        </tr>`;
-          return;
-        }
-
-        tbody.innerHTML = payments.map(payment => `
+    tbody.innerHTML = payments.map(payment => `
       <tr>
         <td>${payment.nurse_name || 'Nurse #' + payment.nurse_id}</td>
         <td>Appointment #${payment.appointment_id}</td>
@@ -2123,226 +1993,76 @@ function renderPayments(payments) {
         <td>${payment.commission_percentage}%</td>
         <td>$${payment.nurse_amount}</td>
         <td><span class="status-badge ${payment.payment_status}">${payment.payment_status}</span></td>
-        <td>
-          ${payment.payment_status === 'pending' ?
-            `<button class="action-btn approve" onclick="payNurse(${payment.id})">Pay Now</button>` :
-            '<span class="text-success"><i class="fas fa-check"></i> Paid</span>'
-          }
-        </td>
+        <td>${payment.payment_status === 'pending' ? `<button class="action-btn approve" onclick="payNurse(${payment.id})">Pay Now</button>` : '<span class="text-success"><i class="fas fa-check"></i> Paid</span>'}</td>
       </tr>
     `).join('');
-      } catch (err) {
-        console.error("Error loading nurse payments:", err);
-        showModal("Error", "Failed to load nurse payments");
-      }
-    }
-
-    async function payNurse(paymentId) {
-      try {
-        await fetchWithAuth(`${API_BASE_URL}/nurse-payments/pay`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ nurse_payment_id: paymentId })
-        });
-
-        loadNursePayments(); // Refresh table
-        showModal("Success", "Nurse payment completed successfully!");
-      } catch (err) {
-        showModal("Error", "Failed to pay nurse");
-      }
-    }
-    async function createSampleBlog() {
-      try {
-        // Create a sample blog using the regular blog creation endpoint
-        const sampleBlog = {
-          title: "Sample Blog Post",
-          content: "<p>This is a sample blog post created for demonstration purposes.</p>",
-          excerpt: "A sample blog post for demonstration",
-          category: "General",
-          author_id: 1, // Assuming admin user ID is 1
-          status: "published"
-        };
-
-        await fetchWithAuth(`${API_BASE_URL}/blogs`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(sampleBlog),
-        });
-        loadBlogs();
-        loadDashboardStats();
-        showModal("Success", "Sample blog created successfully");
-      } catch (err) {
-        console.error("Error creating sample blog:", err);
-        showModal("Error", "Failed to create sample blog");
-      }
-    }
-
-    function showModal(
-      title,
-      message,
-      confirmCallback,
-      showInput = false,
-      formId = null
-    ) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalMessage").innerHTML = message;
-      document
-        .getElementById("modalInputContainer")
-        .classList.toggle("hidden", !showInput);
-      document.getElementById("createUserForm").classList.add("hidden");
-      document.getElementById("assignNurseForm").classList.add("hidden");
-      document.getElementById("createBlogForm").classList.add("hidden");
-      if (formId) {
-        document.getElementById(formId).classList.remove("hidden");
-      }
-      const confirmBtn = document.getElementById("modalConfirmBtn");
-      confirmBtn.onclick = confirmCallback;
-      customModal.show();
-    }
-
-    document
-      .getElementById("btnCreateUser")
-      .addEventListener("click", createUser);
-    document
-      .getElementById("btnSearchUsers")
-      .addEventListener("click", () => {
-        loadUsers(document.getElementById("userSearchInput").value);
-      });
-    document
-      .getElementById("btnLoadAppointments")
-      .addEventListener("click", loadAppointments);
-    document
-      .getElementById("btnLoadPayments")
-      .addEventListener("click", loadPayments);
-    document
-      .getElementById("btnCreateBlog")
-      .addEventListener("click", createBlog);
-    document
-      .getElementById("btnCreateSampleBlog")
-      .addEventListener("click", createSampleBlog);
-    document
-      .getElementById("btnFilterBlogs")
-      .addEventListener("click", () => {
-        const category = document.getElementById("blogCategoryFilter").value;
-        loadBlogs(category);
-      });
-    document.getElementById("btnLogout").addEventListener("click", () => {
-      showModal("Confirm Logout", "Are you sure you want to logout?", () => {
-        localStorage.removeItem("token");
-        currentUser = null;
-        document.getElementById("adminName").textContent = "Admin";
-        document.getElementById("adminAvatar").textContent = "A";
-        customModal.hide();
-        alert("Logged out successfully");
-        localStorage.removeItem("user");
-        window.location.href = "../index.html";
-      });
-    });
-async function loadReports() {
-    // আপনার HTML অনুযায়ী সঠিক আইডি ব্যবহার করা হয়েছে
-    const reportContent = document.getElementById("reportContent");
-    if (!reportContent) return;
-
-    reportContent.innerHTML = '<div class="col-12 text-center">Loading Financial Data...</div>';
-
-    try {
-        const response = await fetch(`${API_BASE_URL}/api/reports/summary`);
-        const data = await response.json();
-        
-        reportContent.innerHTML = `
-            <div class="col-md-4">
-                <div class="p-4 bg-primary text-white rounded shadow-sm text-center">
-                    <h6>Total Revenue</h6>
-                    <h3>$${data.totalEarnings || 0}</h3>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="p-4 bg-success text-white rounded shadow-sm text-center">
-                    <h6>Paid to Nurses</h6>
-                    <h3>$${data.totalPaid || 0}</h3>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="p-4 bg-danger text-white rounded shadow-sm text-center">
-                    <h6>Pending Payments</h6>
-                    <h3>$${data.totalPending || 0}</h3>
-                </div>
-            </div>
-        `;
-    } catch (err) {
-        console.error("Report load error:", err);
-        reportContent.innerHTML = '<div class="col-12 text-danger text-center">Failed to load reports. Check if server is running.</div>';
-    }
+  } catch (err) {
+    console.error("Error loading nurse payments:", err);
+    showModal("Error", "Failed to load nurse payments");
+  }
 }
-    // Nurse Payments Functions
-    async function fetchNursePayments(status = 'all') {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/nurse-payments?status=${status}`);
-        const payments = await response.json();
-        return payments;
-      } catch (error) {
-        console.error('Error fetching payments:', error);
-        return [];
-      }
-    }
 
-    async function fetchMyPayments(nurseId, status = 'all') {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/nurse-payments/nurse/${nurseId}?status=${status}`);
-        const payments = await response.json();
-        return payments;
-      } catch (error) {
-        console.error('Error fetching my payments:', error);
-        return [];
-      }
-    }
-    // Contact Messages Functions - localStorage version
-    async function loadContactMessages() {
-      const tbody = document.getElementById("tblContactMessages");
-      tbody.innerHTML = '<tr><td colspan="9" class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></td></tr>';
+async function payNurse(paymentId) {
+  try {
+    await fetchWithAuth(`${API_BASE_URL}/nurse-payments/pay`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ nurse_payment_id: paymentId })
+    });
+    loadNursePayments();
+    showModal("Success", "Nurse payment completed successfully!");
+  } catch (err) {
+    showModal("Error", "Failed to pay nurse");
+  }
+}
 
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages`);
-        const messages = await response.json();
+async function fetchNursePayments(status = 'all') {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/nurse-payments?status=${status}`);
+    const payments = await response.json();
+    return payments;
+  } catch (error) {
+    console.error('Error fetching payments:', error);
+    return [];
+  }
+}
 
-        renderContactMessages(messages);
-      } catch (err) {
-        console.error("Error loading contact messages:", err);
-        tbody.innerHTML = '<tr><td colspan="9" class="empty-state text-danger">Failed to load messages</td></tr>';
-      }
-    }
+async function fetchMyPayments(nurseId, status = 'all') {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/nurse-payments/nurse/${nurseId}?status=${status}`);
+    const payments = await response.json();
+    return payments;
+  } catch (error) {
+    console.error('Error fetching my payments:', error);
+    return [];
+  }
+}
 
-    // Get messages from localStorage
-    function getContactMessagesFromStorage() {
-      const messages = localStorage.getItem('carelink_contact_messages');
-      return messages ? JSON.parse(messages) : [];
-    }
+// ======================= Contact message =======================
+async function loadContactMessages() {
+  const tbody = document.getElementById("tblContactMessages");
+  tbody.innerHTML = '<tr><td colspan="9" class="empty-state"><i class="fas fa-spinner fa-spin"></i><p>Loading...</p></td></tr>';
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages`);
+    const messages = await response.json();
+    renderContactMessages(messages);
+  } catch (err) {
+    console.error("Error loading contact messages:", err);
+    tbody.innerHTML = '<tr><td colspan="9" class="empty-state text-danger">Failed to load messages</td></tr>';
+  }
+}
 
-    // Save messages to localStorage
-    function saveMessagesToStorage(messages) {
-      localStorage.setItem('carelink_contact_messages', JSON.stringify(messages));
-    }
-
-    function renderContactMessages(messages) {
-      const tbody = document.getElementById("tblContactMessages");
-      tbody.innerHTML = "";
-
-      if (messages.length === 0) {
-        tbody.innerHTML = `
-      <tr>
-        <td colspan="9" class="empty-state">
-          <i class="fas fa-envelope"></i>
-          <p>No contact messages found</p>
-        </td>
-      </tr>`;
-        return;
-      }
-      // Sort by newest
-      messages.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-      messages.forEach((msg) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
+function renderContactMessages(messages) {
+  const tbody = document.getElementById("tblContactMessages");
+  tbody.innerHTML = "";
+  if (messages.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No contact messages found</td></tr>';
+    return;
+  }
+  messages.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  messages.forEach(msg => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
       <td>${msg.id}</td>
       <td>${msg.name}</td>
       <td>${msg.email}</td>
@@ -2356,121 +2076,53 @@ async function loadReports() {
         <button class="action-btn edit" onclick="updateMessageStatus(${msg.id}, 'read')">Read</button>
         <button class="action-btn approve" onclick="updateMessageStatus(${msg.id}, 'replied')">Replied</button>
         <button class="action-btn delete" onclick="deleteContactMessage(${msg.id})">Delete</button>
-      </td>`;
-        tbody.appendChild(tr);
-      });
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+async function updateMessageStatus(messageId, newStatus) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages/${messageId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus })
+    });
+    if (response.ok) {
+      showModal("Success", `Message marked as <strong>${newStatus}</strong>!`);
+      loadContactMessages();
+    } else {
+      const data = await response.json();
+      showModal("Error", data.error || "Failed to update status");
     }
-    // ✅ NEW: Notification Functions
-    async function loadNotifications() {
-      const tbody = document.getElementById("tblNotifications");
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center"><i class="fas fa-spinner fa-spin"></i></td></tr>';
+  } catch (err) {
+    console.error("Update failed:", err);
+    showModal("Error", "Failed to update status");
+  }
+}
 
-      try {
-        const res = await fetch(`${API_BASE_URL}/notifications/admin`);
-        const notis = await res.json();
-
-        tbody.innerHTML = "";
-        notis.forEach(n => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-        <td>#${n.id}</td>
-        <td>${n.title}</td>
-        <td>${n.message.substring(0, 50)}...</td>
-        <td><span class="badge bg-info">${n.type}</span></td>
-        <td>
-          <span class="badge ${n.is_sent ? 'bg-success' : 'bg-warning'}">
-            ${n.is_sent ? 'Sent' : 'Pending'}
-          </span>
-        </td>
-        <td>
-          ${!n.is_sent ? `<button class="action-btn approve" onclick="sendNotification(${n.id})">Send</button>` : ''}
-          <button class="action-btn delete" onclick="deleteNotification(${n.id})">Delete</button>
-        </td>
-      `;
-          tbody.appendChild(tr);
-        });
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-danger">Error loading</td></tr>';
-      }
+async function deleteContactMessage(messageId) {
+  showModal("Confirm Delete", "Are you sure you want to <strong>delete</strong> this message?<br><small>This action cannot be undone.</small>", async () => {
+    try {
+      await fetchWithAuth(`${API_BASE_URL}/contact-messages/${messageId}`, { method: 'DELETE' });
+      loadContactMessages();
+      customModal.hide();
+      showModal("Success", "Message deleted successfully!");
+    } catch (err) {
+      console.error("Delete failed:", err);
+      showModal("Error", "Failed to delete message");
     }
+  });
+}
 
-    async function sendNotification(id) {
-      if (confirm("Send Email?")) {
-        try {
-          await fetch(`${API_BASE_URL}/api/notifications/${id}/send`, { method: 'POST' });
-          alert("Email Sent!");
-          loadNotifications();
-        } catch (e) {
-          alert("Error: " + e.message);
-        }
-      }
-    }
-
-    async function deleteNotification(id) {
-      if (confirm("Delete?")) {
-        await fetch(`${API_BASE_URL}/api/notifications/${id}`, { method: 'DELETE' });
-        loadNotifications();
-      }
-    }
-
-    // Event
-    document.getElementById("btnLoadNotifications").onclick = loadNotifications;
-
-    // Update Status (Read / Replied)
-    async function updateMessageStatus(messageId, newStatus) {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages/${messageId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status: newStatus })
-        });
-
-        if (response.ok) {
-          showModal("Success", `Message marked as <strong>${newStatus}</strong>!`);
-          loadContactMessages();
-        } else {
-          const data = await response.json();
-          showModal("Error", data.error || "Failed to update status");
-        }
-      } catch (err) {
-        console.error("Update failed:", err);
-        showModal("Error", "Failed to update status");
-      }
-    }
-
-    // Delete Message
-    async function deleteContactMessage(messageId) {
-      showModal(
-        "Confirm Delete",
-        "Are you sure you want to <strong>delete</strong> this message?<br><small>This action cannot be undone.</small>",
-        async () => {
-          try {
-            await fetchWithAuth(`${API_BASE_URL}/contact-messages/${messageId}`, {
-              method: 'DELETE'
-            });
-            loadContactMessages();
-            customModal.hide();
-            showModal("Success", "Message deleted successfully!");
-          } catch (err) {
-            console.error("Delete failed:", err);
-            showModal("Error", "Failed to delete message");
-          }
-        }
-      );
-    }
-
-    // View Full Message
-    async function viewContactMessage(messageId) {
-      try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages`);
-        const messages = await response.json();
-        const msg = messages.find(m => m.id === messageId);
-
-        if (!msg) throw new Error("Message not found");
-
-        showModal(
-          `Message from ${msg.name}`,
-          `
+async function viewContactMessage(messageId) {
+  try {
+    const response = await fetchWithAuth(`${API_BASE_URL}/contact-messages`);
+    const messages = await response.json();
+    const msg = messages.find(m => m.id === messageId);
+    if (!msg) throw new Error("Message not found");
+    showModal(`Message from ${msg.name}`, `
       <div style="font-size:0.95rem;">
         <p><strong>Email:</strong> ${msg.email}</p>
         <p><strong>Phone:</strong> ${msg.phone || 'Not provided'}</p>
@@ -2483,190 +2135,196 @@ async function loadReports() {
           ${msg.message.replace(/\n/g, '<br>')}
         </div>
       </div>
-      `,
-          () => customModal.hide()
-        );
-      } catch (err) {
-        console.error("View failed:", err);
-        showModal("Error", "Failed to load message details");
-      }
-    }
+    `, () => customModal.hide());
+  } catch (err) {
+    console.error("View failed:", err);
+    showModal("Error", "Failed to load message details");
+  }
+}
 
-    // Connect Refresh Button
-    document.getElementById("btnLoadContactMessages").addEventListener("click", loadContactMessages);
+// ======================= Notification =======================
+async function loadNotifications() {
+  const tbody = document.getElementById("tblNotifications");
+  tbody.innerHTML = '<tr><td colspan="6" class="text-center"><i class="fas fa-spinner fa-spin"></i></td></tr>';
+  try {
+    const res = await fetch(`${API_BASE_URL}/notifications/admin`);
+    const notis = await res.json();
+    tbody.innerHTML = "";
+    notis.forEach(n => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>#${n.id}</td>
+        <td>${n.title}</td>
+        <td>${n.message.substring(0, 50)}...</td>
+        <td><span class="badge bg-info">${n.type}</span></td>
+        <td><span class="badge ${n.is_sent ? 'bg-success' : 'bg-warning'}">${n.is_sent ? 'Sent' : 'Pending'}</span></td>
+        <td>
+          ${!n.is_sent ? `<button class="action-btn approve" onclick="sendNotification(${n.id})">Send</button>` : ''}
+          <button class="action-btn delete" onclick="deleteNotification(${n.id})">Delete</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  } catch (e) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-danger">Error loading</td></tr>';
+  }
+}
 
-    async function viewContactMessage(messageId) {
-      try {
-        const messages = getContactMessagesFromStorage();
-        const message = messages.find(msg => msg.id === messageId);
-
-        if (!message) {
-          showModal("Error", "Message not found");
-          return;
-        }
-
-        showModal(
-          `Message from ${message.name}`,
-          `
-      <p><strong>Email:</strong> ${message.email}</p>
-      <p><strong>Phone:</strong> ${message.phone}</p>
-      <p><strong>Service:</strong> ${message.service}</p>
-      <p><strong>Status:</strong> ${message.status}</p>
-      <p><strong>Date:</strong> ${new Date(message.created_at).toLocaleString()}</p>
-      <hr>
-      <p><strong>Message:</strong></p>
-      <p>${message.message || 'No message provided'}</p>
-      `,
-          () => {
-            customModal.hide();
-          }
-        );
-      } catch (err) {
-        console.error("Error viewing message:", err);
-        showModal("Error", "Failed to load message details");
-      }
-    }
-
-    async function toggleMessageStatus(messageId) {
-      try {
-        const messages = getContactMessagesFromStorage();
-        const messageIndex = messages.findIndex(msg => msg.id === messageId);
-
-        if (messageIndex === -1) {
-          showModal("Error", "Message not found");
-          return;
-        }
-
-        // Toggle status
-        messages[messageIndex].status = messages[messageIndex].status === "new" ? "responded" : "new";
-
-        // Save back to localStorage
-        saveMessagesToStorage(messages);
-
-        loadContactMessages();
-        showModal("Success", "Message status updated successfully");
-      } catch (err) {
-        console.error("Error toggling message status:", err);
-        showModal("Error", "Failed to update message status");
-      }
-    }
-
-    async function deleteContactMessage(messageId) {
-      showModal(
-        "Confirm Delete",
-        "Are you sure you want to delete this contact message?",
-        async () => {
-          try {
-            const messages = getContactMessagesFromStorage();
-            const filteredMessages = messages.filter(msg => msg.id !== messageId);
-
-            // Save back to localStorage
-            saveMessagesToStorage(filteredMessages);
-
-            loadContactMessages();
-            customModal.hide();
-            showModal("Success", "Message deleted successfully");
-          } catch (err) {
-            console.error("Error deleting message:", err);
-            showModal("Error", "Failed to delete message");
-          }
-        }
-      );
-    }
-
-    // Event listener for Refresh button
-    document.getElementById("btnLoadContactMessages").addEventListener("click", loadContactMessages);
-    // পেমেন্ট লোড করার মূল ফাংশন
-async function loadPayments() {
-    const tbody = document.getElementById("paymentsTableBody");
-    
-    if (!tbody) {
-        console.error("Error: paymentsTableBody element not found!");
-        return;
-    }
-
-    tbody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> লোড হচ্ছে...</td></tr>';
-
+async function sendNotification(id) {
+  if (confirm("Send Email?")) {
     try {
-        const response = await fetchWithAuth(`${API_BASE_URL}/payments`);
-        const payments = await response.json();
-
-        if (!payments || payments.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="5" class="empty-state text-center">কোনো পেমেন্ট তথ্য পাওয়া যায়নি।</td></tr>';
-            return;
-        }
-
-        tbody.innerHTML = payments.map(p => `
-            <tr>
-                <td>#${p.id}</td>
-                <td>${p.patient_name || 'Patient #' + (p.patient_id || 'N/A')}</td>
-                <td>$${p.amount}</td>
-                <td><span class="status-badge ${p.status ? p.status.toLowerCase() : 'pending'}">${p.status || 'Unknown'}</span></td>
-                <td>${p.created_at ? new Date(p.created_at).toLocaleString() : 'N/A'}</td>
-            </tr>
-        `).join('');
-    } catch (err) {
-        console.error("Error loading payments:", err);
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center text-danger">সার্ভার থেকে ডেটা আনতে ব্যর্থ হয়েছে।</td></tr>';
+      await fetch(`${API_BASE_URL}/api/notifications/${id}/send`, { method: 'POST' });
+      alert("Email Sent!");
+      loadNotifications();
+    } catch (e) {
+      alert("Error: " + e.message);
     }
+  }
 }
 
-// বাটন ক্লিক করলে যেন কাজ করে তার লিসেনার
-document.addEventListener('DOMContentLoaded', () => {
-    const btnLoad = document.getElementById("btnLoadPayments");
-    if(btnLoad) {
-        btnLoad.addEventListener("click", loadPayments);
-    }
-});
-// এই ফাংশনটি সব "Unknown" পেমেন্টকে "Paid" করে 
-function updateUnknownToPaid() {
-    // পেমেন্ট ডাটা যেখানে জমা থাকে 
-    if (typeof demoData !== 'undefined' && demoData.payments) {
-        demoData.payments.forEach(payment => {
-            if (payment.status.toLowerCase() === 'unknown') {
-                payment.status = 'paid'; // স্ট্যাটাস পরিবর্তন
-            }
-        });
-        
-        // টেবিলটি আবার রিফ্রেশ করা যাতে পরিবর্তন দেখা যায়
-        if (typeof renderPayments === 'function') {
-            renderPayments(demoData.payments);
-        }
-    }
+async function deleteNotification(id) {
+  if (confirm("Delete?")) {
+    await fetch(`${API_BASE_URL}/api/notifications/${id}`, { method: 'DELETE' });
+    loadNotifications();
+  }
 }
 
-// পেজ লোড হওয়ার পর বা রিফ্রেশ বাটনে ক্লিক করলে এটি রান হবে
-document.addEventListener('DOMContentLoaded', () => {
-    // ৩ সেকেন্ড পর অটোমেটিক সব স্ট্যাটাস আপডেট হয়ে যাবে (টেস্ট করার জন্য)
-    setTimeout(updateUnknownToPaid, 1000); 
-});
-
-    // Initialize the dashboard
-    loadDashboardStats();
-    showSection("dashboard");
-    function handleLogout() {
-    // LocalStorage থেকে ইউজার ডাটা রিমুভ করা
-    localStorage.removeItem("user");
-    
-    // কনফার্মেশন মেসেজ 
-    alert("Logged out successfully!");
-    
-    // লগইন পেজে পাঠিয়ে দেওয়া 
-    window.location.href = "../index.html"; 
+// ======================= Report =======================
+async function loadReports() {
+  const reportContent = document.getElementById("reportContent");
+  if (!reportContent) return;
+  reportContent.innerHTML = '<div class="col-12 text-center">Loading Financial Data...</div>';
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/reports/summary`);
+    const data = await response.json();
+    reportContent.innerHTML = `
+      <div class="col-md-4"><div class="p-4 bg-primary text-white rounded shadow-sm text-center"><h6>Total Revenue</h6><h3>$${data.totalEarnings || 0}</h3></div></div>
+      <div class="col-md-4"><div class="p-4 bg-success text-white rounded shadow-sm text-center"><h6>Paid to Nurses</h6><h3>$${data.totalPaid || 0}</h3></div></div>
+      <div class="col-md-4"><div class="p-4 bg-danger text-white rounded shadow-sm text-center"><h6>Pending Payments</h6><h3>$${data.totalPending || 0}</h3></div></div>
+    `;
+  } catch (err) {
+    console.error("Report load error:", err);
+    reportContent.innerHTML = '<div class="col-12 text-danger text-center">Failed to load reports. Check if server is running.</div>';
+  }
 }
+
+// ======================= Modals and event listeners =======================
+function showModal(title, message, confirmCallback, showInput = false, formId = null) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMessage").innerHTML = message;
+  document.getElementById("modalInputContainer").classList.toggle("hidden", !showInput);
+  document.getElementById("createUserForm").classList.add("hidden");
+  document.getElementById("assignNurseForm").classList.add("hidden");
+  document.getElementById("createBlogForm").classList.add("hidden");
+  if (formId) document.getElementById(formId).classList.remove("hidden");
+  const confirmBtn = document.getElementById("modalConfirmBtn");
+  confirmBtn.onclick = confirmCallback;
+  customModal.show();
+}
+
+function handleLogout() {
+  localStorage.removeItem("user");
+  alert("Logged out successfully!");
+  window.location.href = "../index.html";
+}
+
 function markAsPaid(paymentId) {
-    if(confirm("Are you sure you want to mark payment " + paymentId + " as Paid?")) {
-        //  ডাটাবেস বা ডেমো ডাটা আপডেট করা
-        const payment = demoData.payments.find(pay => pay.id === paymentId || pay.id == paymentId.replace('#', ''));
-        if (payment) {
-            payment.status = 'Paid'; // স্ট্যাটাস পরিবর্তন
-            renderPayments(demoData.payments); // টেবিল রিফ্রেশ করা
-            alert("Status updated successfully!");
-        } else {
-            alert("Payment not found in data!");
-        }
+  if (confirm("Are you sure you want to mark payment " + paymentId + " as Paid?")) {
+    const payment = demoData.payments.find(pay => pay.id == paymentId || pay.id == paymentId.replace('#', ''));
+    if (payment) {
+      payment.status = 'Paid';
+      renderPayments(demoData.payments);
+      alert("Status updated successfully!");
+    } else {
+      alert("Payment not found in data!");
     }
+  }
 }
+
+function handleAdminServiceChange() {
+  const main = document.getElementById("adminMainService").value;
+  const subWrapper = document.getElementById("adminSubServiceWrapper");
+  const nurseWrapper = document.getElementById("adminNurseWrapper");
+  const sub = document.getElementById("adminSubService");
+  sub.innerHTML = "";
+  subWrapper.style.display = "none";
+  nurseWrapper.style.display = "none";
+  const serviceData = {
+    "home-care": ["Basic Care (Daily)","Premium Care (Weekly)","Complete Care (Monthly)","Child Care"],
+    "rehabilitation": ["Physiotherapy","Stroke Recovery","Speech Therapy"],
+    "palliative": ["Pain Management","Emotional Support","End of Life Care"],
+    "oxygen": ["Cylinder Delivery","Concentrator Rental","Emergency Setup"],
+    "24-7": ["Full Day Nursing","Night Shift Care","Live-in Caregiver"],
+    "family-support": ["Elderly Companion","Respite Care","Family Counseling"]
+  };
+  if (serviceData[main]) {
+    subWrapper.style.display = "block";
+    sub.innerHTML = `<option value="">Select Plan</option>`;
+    serviceData[main].forEach(item => { sub.innerHTML += `<option>${item}</option>`; });
+  }
+  if (main === "skilled-nursing") {
+    nurseWrapper.style.display = "block";
+    const nurses = [
+      { name: "Mst. Rahima", phone: "01712-XXXXXX", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
+      { name: "Sultana Akter", phone: "01823-XXXXXX", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
+      { name: "Ayesha Khatun", phone: "01911-XXXXXX", service: "Basic Care (Daily)", amount: "15000 tk", status: "Active" },
+      { name: "Farida Begum", phone: "01678-XXXXXX", service: "Child Care", amount: "1000 tk per day", status: "Active" },
+      { name: "Salma Islam", phone: "01552-XXXXXX", service: "Physiotherapy", amount: "10000 tk", status: "Active" },
+      { name: "Rina Parvin", phone: "01722-XXXXXX", service: "Stroke Recovery", amount: "7000 tk", status: "Active" },
+      { name: "Fatema Tuz Zohra", phone: "01301-XXXXXX", service: "Speech Therapy", amount: "7000 tk", status: "Active" },
+      { name: "Lipia Khatun", phone: "01402-XXXXXX", service: "Pain Management", amount: "4000 tk", status: "Active" },
+      { name: "Shahnaz Parvin", phone: "01881-XXXXXX", service: "Emotional Support", amount: "3000 tk", status: "Active" },
+      { name: "Jahanara Begum", phone: "01991-XXXXXX", service: "End-of-Life Care", amount: "30000 tk", status: "Active" },
+      { name: "Oxy Supplier 1", phone: "01711-223344", service: "Cylinder Delivery", amount: "3500 tk", status: "Active" },
+      { name: "Oxy Supplier 2", phone: "01711-223344", service: "Concentrator Rental", amount: "2500 tk", status: "Active" },
+      { name: "Oxy Supplier 3", phone: "01711-223344", service: "Emergency Setup", amount: "1500 tk", status: "Active" },
+      { name: "Rokeya Sultana", phone: "01521-XXXXXX", service: "Full-day Nursing", amount: "1000 tk per day", status: "Active" },
+      { name: "Taslima Akter", phone: "01622-XXXXXX", service: "Night Shift Care", amount: "800 tk per day", status: "Active" },
+      { name: "Monowara Begum", phone: "01755-XXXXXX", service: "Live-in Caregiver", amount: "40000 tk", status: "Active" },
+      { name: "Kulsum Bibi", phone: "01866-XXXXXX", service: "Elderly Companion", amount: "15000 tk", status: "Active" },
+      { name: "Rabeya Begum", phone: "01977-XXXXXX", service: "Respite Care", amount: "10000 tk", status: "Active" },
+      { name: "Nasima Akter", phone: "01311-XXXXXX", service: "Family Counseling", amount: "4000 tk", status: "Active" }
+    ];
+    const tbody = document.getElementById("adminNurseList");
+    tbody.innerHTML = "";
+    nurses.forEach(n => {
+      tbody.innerHTML += `<tr><td>${n.name}</td><td>${n.phone}</td><td>${n.service}</td><td>${n.amount}</td><td>${n.status}</td></tr>`;
+    });
+  }
+}
+
+// ======================= Attach event listeners =======================
+document.getElementById("btnCreateUser")?.addEventListener("click", createUser);
+document.getElementById("btnSearchUsers")?.addEventListener("click", () => {
+  loadUsers(document.getElementById("userSearchInput").value);
+});
+document.getElementById("btnLoadAppointments")?.addEventListener("click", loadAppointments);
+document.getElementById("btnLoadPayments")?.addEventListener("click", loadPayments);
+document.getElementById("btnCreateBlog")?.addEventListener("click", createBlog);
+document.getElementById("btnCreateSampleBlog")?.addEventListener("click", createSampleBlog);
+document.getElementById("btnFilterBlogs")?.addEventListener("click", () => {
+  const category = document.getElementById("blogCategoryFilter").value;
+  loadBlogs(category);
+});
+document.getElementById("btnLogout")?.addEventListener("click", () => {
+  showModal("Confirm Logout", "Are you sure you want to logout?", () => {
+    localStorage.removeItem("token");
+    currentUser = null;
+    document.getElementById("adminName").textContent = "Admin";
+    document.getElementById("adminAvatar").textContent = "A";
+    customModal.hide();
+    alert("Logged out successfully");
+    localStorage.removeItem("user");
+    window.location.href = "../index.html";
+  });
+});
+document.getElementById("btnLoadContactMessages")?.addEventListener("click", loadContactMessages);
+document.getElementById("btnLoadNotifications")?.addEventListener("click", loadNotifications);
+
+// ======================= Initialization =======================
+loadDashboardStats();
+showSection("dashboard");
+
   </script>
 </body>
 

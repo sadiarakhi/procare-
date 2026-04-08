@@ -380,7 +380,20 @@ INSERT INTO `users` (`id`, `name`, `email`, `password`, `role`, `status`, `creat
 --
 -- Indexes for dumped tables
 --
+-- nurses table
+CREATE TABLE IF NOT EXISTS nurses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    service_type VARCHAR(100),
+    amount VARCHAR(50),
+    status VARCHAR(20) DEFAULT 'Active'
+);
 
+-- Demo nurse data inserting
+INSERT INTO nurses (name, phone, service_type, amount, status) VALUES 
+('Mst. Rahima', '01712-XXXXXX', 'Premium Care (Weekly)', '25000 tk', 'Active'),
+('Sultana Akter', '01823-XXXXXX', 'Complete Care (Monthly)', '40000 tk', 'Active');
 --
 -- Indexes for table `appointments`
 --
@@ -390,8 +403,16 @@ ALTER TABLE `appointments`
   ADD KEY `nurse_id` (`nurse_id`);
 
 --
+ALTER TABLE appointments 
+ADD COLUMN patient_phone VARCHAR(20), 
+ADD COLUMN service_name VARCHAR(100);
+
+ALTER TABLE appointments ADD COLUMN service_needed VARCHAR(100) DEFAULT NULL;
+
 -- Indexes for table `blogs`
 --
+ALTER TABLE appointments ADD COLUMN nurse_name VARCHAR(255) AFTER patient_name;
+
 ALTER TABLE `blogs`
   ADD PRIMARY KEY (`id`),
   ADD KEY `author_id` (`author_id`);
@@ -403,6 +424,8 @@ ALTER TABLE `contact_messages`
   ADD PRIMARY KEY (`id`);
 
 --
+ALTER TABLE contact_messages ADD COLUMN selected_nurse VARCHAR(255);
+
 -- Indexes for table `notifications`
 --
 ALTER TABLE `notifications`
