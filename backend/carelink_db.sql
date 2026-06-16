@@ -389,14 +389,53 @@ CREATE TABLE IF NOT EXISTS nurses (
     amount VARCHAR(50),
     status VARCHAR(20) DEFAULT 'Active'
 );
+CREATE TABLE IF NOT EXISTS refunds (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_id INT,
+    appointment_id INT,
+    payment_id INT,
+    amount DECIMAL(10,2),
+    reason TEXT,
+    status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (patient_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (payment_id) REFERENCES payments(id) ON DELETE CASCADE
+);
 
 -- Demo nurse data inserting
 INSERT INTO nurses (name, phone, service_type, amount, status) VALUES 
 ('Mst. Rahima', '01712-XXXXXX', 'Premium Care (Weekly)', '25000 tk', 'Active'),
 ('Sultana Akter', '01823-XXXXXX', 'Complete Care (Monthly)', '40000 tk', 'Active');
 --
+
+INSERT INTO refunds (patient_name, amount, reason, status) VALUES ('Test Patient', 500, 'Wrong service', 'pending');
 -- Indexes for table `appointments`
 --
+-- To save the site's global setting
+CREATE TABLE IF NOT EXISTS site_settings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    setting_key VARCHAR(100) UNIQUE NOT NULL,
+    setting_value TEXT,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- To save admin notification preferences
+CREATE TABLE IF NOT EXISTS admin_notification_prefs (
+    admin_id INT PRIMARY KEY,
+    email_notifications BOOLEAN DEFAULT TRUE,
+    notify_on_booking BOOLEAN DEFAULT TRUE,
+    notify_on_refund BOOLEAN DEFAULT TRUE,
+    notify_on_contact BOOLEAN DEFAULT TRUE,
+    FOREIGN KEY (admin_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- Add some default site settings (as needed)
+INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES
+('site_name', 'CareLink'),
+('site_logo', '/img/logo.png'),
+('contact_phone', '+880 1234-567890'),
+('contact_email', 'info@carelink.com'),
+('contact_address', 'Dhaka, Bangladesh');
 ALTER TABLE `appointments`
   ADD PRIMARY KEY (`id`),
   ADD KEY `patient_id` (`patient_id`),
@@ -462,7 +501,17 @@ ALTER TABLE `users`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
 
+  ALTER TABLE refunds ADD COLUMN patient_name VARCHAR(255) AFTER id;
+UPDATE refunds SET patient_name = CONCAT('User_', patient_id) WHERE patient_name IS NULL;
+
 --
+
+ALTER TABLE refunds 
+ADD COLUMN nurse_id INT AFTER appointment_id,
+ADD COLUMN contact_phone VARCHAR(20) AFTER reason;
+
+ALTER TABLE refunds 
+ADD FOREIGN KEY (nurse_id) REFERENCES users(id);
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -552,11 +601,24 @@ ALTER TABLE `payments`
   ADD CONSTRAINT `payments_ibfk_2` FOREIGN KEY (`appointment_id`) REFERENCES `appointments` (`id`) ON DELETE SET NULL;
 
 --
+ALTER TABLE refunds
+ADD patient_phone VARCHAR(20),
+ADD nurse_name VARCHAR(255),
+ADD nurse_phone VARCHAR(20),
+ADD service VARCHAR(100);
+
+UPDATE refunds r
+JOIN profiles p ON r.patient_phone = p.phone
+JOIN users u ON p.user_id = u.id
+SET r.patient_id = u.id
+WHERE r.patient_id IS NULL;
+
 -- Constraints for table `profiles`
 --
 ALTER TABLE `profiles`
   ADD CONSTRAINT `profiles_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
+ALTER TABLE `users` ADD COLUMN `is_online` TINYINT(1) NOT NULL DEFAULT 0;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

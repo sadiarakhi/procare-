@@ -689,6 +689,11 @@
       .btn-close {
         filter: invert(1);
       }
+            .service-detail-icon {
+        font-size: 3rem;
+        color: #667eea;
+        margin-bottom: 1rem;
+      }
     </style>
   </head>
   <body>
@@ -934,7 +939,7 @@
           <div class="col-lg-4 col-md-6 mb-4">
             <div class="pricing-card">
               <div class="plan-badge">Basic Care</div>
-              <div class="plan-price">৳15,000</div>
+              <div class="plan-price">Tk15,000</div>
               <div class="plan-period">per month</div>
               <ul class="plan-features">
                 <li>Daily health monitoring</li>
@@ -952,7 +957,7 @@
           <div class="col-lg-4 col-md-6 mb-4">
             <div class="pricing-card featured">
               <div class="plan-badge">Premium Care</div>
-              <div class="plan-price">৳25,000</div>
+              <div class="plan-price">Tk25,000</div>
               <div class="plan-period">per month</div>
               <ul class="plan-features">
                 <li>All Basic Care features</li>
@@ -971,7 +976,7 @@
           <div class="col-lg-4 col-md-6 mb-4">
             <div class="pricing-card">
               <div class="plan-badge">Complete Care</div>
-              <div class="plan-price">৳40,000</div>
+              <div class="plan-price">Tk40,000</div>
               <div class="plan-period">per month</div>
               <ul class="plan-features">
                 <li>All Premium Care features</li>
@@ -1075,7 +1080,7 @@
       </div>
     </section>
 
-    <section id="gallery" class="section-padding bg-light">
+        <section id="gallery" class="section-padding bg-light">
       <div class="container">
         <div class="row">
           <div class="col-lg-8 mx-auto text-center">
@@ -1088,7 +1093,7 @@
         </div>
         <div class="row">
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('nursing')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1110,14 +1115,12 @@
                 </div>
               </div>
               <div class="gallery-overlay">
-                <div class="gallery-overlay">
-                  <i class="fas fa-search-plus"></i>
-                </div>
+                <i class="fas fa-search-plus"></i>
               </div>
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('homecare')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1144,7 +1147,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('rehabilitation')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1171,7 +1174,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('equipment')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1198,7 +1201,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('palliative')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1225,7 +1228,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-6">
-            <div class="gallery-item">
+            <div class="gallery-item" onclick="showDetails('counseling')" style="cursor: pointer;">
               <div
                 style="
                   width: 100%;
@@ -1355,9 +1358,9 @@
                   including diet recommendations and exercise guidelines
                   tailored for older adults.
                 </p>
-                <a href="#" class="text-primary"
+                <!--<a href="#" class="text-primary"
                   >Read More <i class="fas fa-arrow-right ms-1"></i
-                ></a>
+                ></a>-->
               </div>
             </div>
           </div>
@@ -1388,9 +1391,9 @@
                   create a safer living environment for seniors receiving home
                   care.
                 </p>
-                <a href="#" class="text-primary"
+                <!-- <a href="#" class="text-primary"
                   >Read More <i class="fas fa-arrow-right ms-1"></i
-                ></a>
+                ></a>-->
               </div>
             </div>
           </div>
@@ -1419,9 +1422,9 @@
                   elderly patients, including timing, dosages, and potential
                   interactions.
                 </p>
-                <a href="#" class="text-primary"
+                <!--<a href="#" class="text-primary"
                   >Read More <i class="fas fa-arrow-right ms-1"></i
-                ></a>
+                ></a>-->
               </div>
             </div>
           </div>
@@ -1589,7 +1592,7 @@
       </div>
       <div class="col-md-6 mb-3">
         <label for="phone" class="form-label">Phone Number</label>
-        <input type="tel" class="form-control" id="phone" required placeholder="Phone number" />
+        <input type="tel" class="form-control" id="phone" maxlength="14" pattern="[0-9]{11,14}" required title="Enter a number with a minimum of 11 and a maximum of 14 digits" placeholder="Phone number" />
       </div>
     </div>
     <div class="mb-3">
@@ -1634,6 +1637,14 @@
         <div class="col-md-6">
             <input type="number" class="form-control mb-2" id="p_amount" placeholder="Amount">
         </div>
+        <div class="mt-2 px-2">
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="refund_agree" required>
+        <label class="form-check-label small text-muted" for="refund_agree">
+            I agree to the <a href="#" class="text-primary text-decoration-none">Refund Policy</a>. (Money is refundable if service is not received)
+        </label>
+    </div>
+</div>
         <div class="col-md-6">
             <select class="form-control mb-2" id="p_method">
                 <option value="bkash">bKash</option>
@@ -1661,7 +1672,27 @@
         </div>
       </div>
     </section>
-
+  <!-- Modal -->
+  <div class="modal fade" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="serviceModalLabel">Service details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center">
+          <div class="service-detail-icon" id="modalIcon"><i class="fas fa-heartbeat"></i></div>
+          <h3 id="modalTitle">Loading...</h3>
+          <p id="modalDescription" class="mt-3 text-start">...</p>
+          <ul id="modalFeatures" class="text-start mt-3"></ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <a href="#contact" class="btn btn-primary">Contact Us for Service</a>
+        </div>
+      </div>
+    </div>
+  </div>
     <footer class="footer">
       <div class="container">
         <div class="row">
@@ -1736,6 +1767,14 @@
 // 1. Contact and booking form submission handling
 async function handleFormSubmit(event) {
     if (event) event.preventDefault();
+    
+    // handleFormSubmit add these lines inside the function
+const refundAgree = document.getElementById("refund_agree")?.checked;
+    if (!refundAgree) {
+        alert("Please agree to the refund policy.");
+        return; // It's now inside the function, so there won't be an error
+    }
+
 
     const submitBtn = document.getElementById('submitBtn');
     const name = document.getElementById("name")?.value.trim();
@@ -1832,22 +1871,11 @@ function handleServiceChange() {
         });
     }
 
-    if (main === "skilled-nursing") {
-        nurseWrapper.style.display = "block";
-        const nurseListBody = document.getElementById('nurseListBody');
-        if (nurseListBody) {
-            nurseListBody.innerHTML = nurses.map((n) => `
-                <tr>
-                    <td class="text-center"><input type="radio" name="selectedNurse" value="${n.name}"></td>
-                    <td class="px-2">${n.name}</td>
-                    <td class="px-2">${n.phone}</td>
-                    <td class="px-2">${n.service}</td>
-                    <td class="px-2 fw-bold text-primary">${n.amount}</td>
-                    <td class="px-2"><span class="badge bg-success">${n.status}</span></td>
-                </tr>
-            `).join('');
-        }
-    }
+     {
+      // Show nurse list for all options
+    nurseWrapper.style.display = "block";
+    fetchAndRenderNurses();  // Will load nurse list from API 
+}
 }
 
 // 3. Data and event listeners
@@ -1860,7 +1888,7 @@ const serviceOptions = {
     "family-support": ["Elderly Companion", "Respite Care", "Family Counselling"]
 };
 
-const nurses = [
+/*const nurses = [
     { name: "Mst. Rahima", phone: "01712-XXXXXX", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
     { name: "Sultana Akter", phone: "01823-XXXXXX", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
     { name: "Ayesha Khatun", phone: "01911-XXXXXX", service: "Basic Care (Daily)", amount: "15000 tk", status: "Active" },
@@ -1880,7 +1908,80 @@ const nurses = [
     { name: "Kulsum Bibi", phone: "01866-XXXXXX", service: "Elderly Companion", amount: "15000 tk", status: "Active" },
     { name: "Rabeya Begum", phone: "01977-XXXXXX", service: "Respite Care", amount: "10000 tk", status: "Active" },
     { name: "Nasima Akter", phone: "01311-XXXXXX", service: "Family Counseling", amount: "4000 tk", status: "Active" }
+];*/
+// Backup static array (will show if API fails)  
+const nursesStatic = [
+    { name: "Mst. Rahima", phone: "01712888888", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
+    { name: "Sultana Akter", phone: "01823909090", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
+    { name: "Ayesha Khatun", phone: "01911100000", service: "Basic Care (Daily)", amount: "15000 tk", status: "Active" },
+    { name: "Farida Begum", phone: "01678898989", service: "Child Care", amount: "1000 tk per day", status: "Active" },
+    { name: "Salma Islam", phone: "01552100100", service: "Physiotherapy", amount: "10000 tk", status: "Active" },
+    { name: "Rina Parvin", phone: "01722111111", service: "Stroke Recovery", amount: "7000 tk", status: "Active" },
+    { name: "Fatema Tuz Zohra", phone: "01301110110", service: "Speech Therapy", amount: "7000 tk", status: "Active" },
+    { name: "Lipia Khatun", phone: "01402100010", service: "Pain Management", amount: "4000 tk", status: "Active" },
+    { name: "Shahnaz Parvin", phone: "01881222222", service: "Emotional Support", amount: "3000 tk", status: "Active" },
+    { name: "Jahanara Begum", phone: "01991999999", service: "End-of-Life Care", amount: "30000 tk", status: "Active" },
+    { name: "Oxy Supplier 1", phone: "01711-223344", service: "Cylinder Delivery", amount: "3500 tk", status: "Active" },
+    { name: "Oxy Supplier 2", phone: "01712335566", service: "Concentrator Rental", amount: "2500 tk", status: "Active" },
+    { name: "Oxy Supplier 3", phone: "01788999910", service: "Emergency Setup", amount: "1500 tk", status: "Active" },
+    { name: "Rokeya Sultana", phone: "01521100100", service: "Full-day Nursing", amount: "1000 tk per day", status: "Active" },
+    { name: "Taslima Akter", phone: "01622100000", service: "Night Shift Care", amount: "800 tk per day", status: "Active" },
+    { name: "Monowara Begum", phone: "01755888889", service: "Live-in Caregiver", amount: "40000 tk", status: "Active" },
+    { name: "Kulsum Bibi", phone: "01866999100", service: "Elderly Companion", amount: "15000 tk", status: "Active" },
+    { name: "Rabeya Begum", phone: "01977111222", service: "Respite Care", amount: "10000 tk", status: "Active" },
+    { name: "Nasima Akter", phone: "01311989898", service: "Family Counseling", amount: "4000 tk", status: "Active" }
 ];
+
+// Fetch only status information from the API 
+async function fetchStatusMap() {
+    try {
+        const res = await fetch('http://localhost:5000/api/all-nurses');
+        if (!res.ok) throw new Error('API response not ok');
+        const nursesFromDB = await res.json();
+        // nursesFromDB will be in { name, status, ... } .status Value 'Active' or 'Offline'
+        const statusMap = {};
+        nursesFromDB.forEach(n => { statusMap[n.name] = n.status; });
+        return statusMap;
+    } catch (err) {
+        console.error("Status load failed, all Active will be shown:", err);
+        return {};
+    }
+}
+
+// Will show static list, but updates from status API 
+async function fetchAndRenderNurses() {
+    const tbody = document.getElementById('nurseListBody');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="6" class="text-center">Loading...</td></tr>';
+    
+    const statusMap = await fetchStatusMap();
+    // Updating a static array according to status
+    const nursesWithStatus = nursesStatic.map(nurse => ({
+        ...nurse,
+        status: statusMap[nurse.name] || 'Active'   // API if not Active will be caught
+    }));
+    
+    renderNurseTable(nursesWithStatus);
+}
+
+function renderNurseTable(nurses) {
+    const tbody = document.getElementById('nurseListBody');
+    if (!tbody) return;
+    if (nurses.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center">No nurse found</td></tr>';
+        return;
+    }
+    tbody.innerHTML = nurses.map(n => `
+        <tr>
+            <td class="text-center"><input type="radio" name="selectedNurse" value="${n.name}"></td>
+            <td class="px-2">${n.name}</td>
+            <td class="px-2">${n.phone}</td>
+            <td class="px-2">${n.service}</td>
+            <td class="px-2 fw-bold text-primary">${n.amount}</td>
+            <td class="px-2"><span class="badge ${n.status === 'Active' ? 'bg-success' : 'bg-secondary'}">${n.status}</span></td>
+        </tr>
+    `).join('');
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     const actionBtn = document.getElementById('submitBtn');
@@ -1974,6 +2075,67 @@ if (document.readyState === 'loading') {
 } else {
     startCounting();
 }
+// Service details data
+const serviceData = {
+    nursing: {
+        title: "Professional nursing care",
+        icon: "fa-user-nurse",
+        description: "Our professional nursing team provides quality care to patients around the clock. They are highly trained and specialize in the physical and emotional care of patients.",
+        features: ["24/7 Nursing Supervision", "Medication Management", "Advanced Treatment Plan", "Patient vital sign monitoring", "Family counseling"]
+    },
+    homecare: {
+        title: "Home Care Services",
+        icon: "fa-home",
+        description: "We provide complete healthcare support by visiting your home. This allows the patient to receive medical care in their familiar environment.",
+        features: ["Nursing services at home", "Therapy session", "Personal Care Assistant", "Regular health checkups", "Emergency Support"]
+    },
+    rehabilitation: {
+        title: "Rehabilitation Center",
+        icon: "fa-wheelchair",
+        description: "Our rehab center provides specialized therapy to help patients return to normal life after injury or illness.",
+        features: ["Physical therapy", "Occupational therapy", "Speech therapy", "Stroke recovery program", "Customized workout plan"]
+    },
+    equipment: {
+        title: "Medical Equipment",
+        icon: "fa-stethoscope",
+        description: "We have the ability to rent or purchase the latest medical equipment, including home ICU support.",
+        features: ["Oxygen cylinder", "Hospital bed", "Wheelchair", "Nebulizer machine", "BP monitor, Glucometer"]
+    },
+    palliative: {
+        title: "Palliative Care",
+        icon: "fa-heart",
+        description: "We provide specialized services to ensure a pain-free and quality life for patients suffering from incurable diseases.",
+        features: ["Pain and symptom control", "Psychological support", "Counseling for families", "Spiritual Care", "Palliative Care/Hospice Care"]
+    },
+    counseling: {
+        title: "Family counseling",
+        icon: "fa-users",
+        description: "We provide counseling services to ensure proper communication and emotional support between the patient and their family.",
+        features: ["Family mental health services", "Stress Management", "Caregiver Training", "Group therapy sessions", "24/7 Helpline Support"]
+    }
+};
+
+function showDetails(serviceKey) {
+    const data = serviceData[serviceKey];
+    if (!data) return;
+
+    document.getElementById('modalIcon').innerHTML = `<i class="fas ${data.icon}"></i>`;
+    document.getElementById('modalTitle').innerText = data.title;
+    document.getElementById('modalDescription').innerHTML = `<strong>Details:</strong><br>${data.description}`;
+    
+    const featuresList = document.getElementById('modalFeatures');
+    featuresList.innerHTML = '';
+    data.features.forEach(feature => {
+        const li = document.createElement('li');
+        li.innerHTML = `<i class="fas fa-check-circle text-primary me-2"></i> ${feature}`;
+        featuresList.appendChild(li);
+    });
+
+    const myModal = new bootstrap.Modal(document.getElementById('serviceModal'));
+    myModal.show();
+}
+
+window.showDetails = showDetails;
     </script>
   </body>
 </html>

@@ -74,6 +74,12 @@
       padding: 1rem 0;
     }
 
+    #sidebar {
+    height: 100vh; /* Will cover the entire screen */
+    overflow-y: auto; /* If there is too much content, a scrollbar will appear */
+    padding-bottom: 20px;
+}
+
     .nav-item {
       margin: 0.25rem 0;
     }
@@ -608,6 +614,24 @@
   background: #2563eb;
   transform: translateY(-3px);
 }
+body.dark-theme {
+  background-color: #1e1e2f;
+  color: #e0e0e0;
+}
+body.dark-theme .dashboard-card,
+body.dark-theme .stat-card,
+body.dark-theme .modal-content,
+body.dark-theme .navbar,
+body.dark-theme .topbar,
+body.dark-theme .sidebar {
+  background-color: #2a2a3a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+body.dark-theme .table-modern thead th {
+  background-color: #333;
+}
+
 
   </style>
 </head>
@@ -634,6 +658,12 @@
           Users
         </a>
       </div>
+      <div class="nav-item">
+  <a href="#" class="nav-link" onclick="showSection('nurses')">
+    <i class="fas fa-user-nurse"></i>
+    Nurses Management
+  </a>
+</div>
       <div class="nav-item">
         <a href="#" class="nav-link" onclick="showSection('services')">
           <i class="fas fa-hand-holding-medical"></i>
@@ -669,6 +699,12 @@
           Contact Messages
         </a>
       </div>
+
+      <div class="nav-item">
+  <a href="#" class="nav-link" onclick="showSection('refund-section')">
+    <i class="fas fa-money-bill-wave"></i> Refund Requests
+</a>
+</div>
      
       <div class="nav-item">
         <a href="#" class="nav-link" onclick="showSection('notifications')">
@@ -676,11 +712,11 @@
         </a>
       </div>
       <div class="nav-item">
-        <a href="#" class="nav-link">
-          <i class="fas fa-cog"></i>
-          Settings
-        </a>
-      </div>
+  <a href="#" class="nav-link" onclick="showSection('settings')">
+    <i class="fas fa-cog"></i>
+    Settings
+  </a>
+</div>
     </nav>
   </div>
     <body>
@@ -689,31 +725,27 @@
 
   <div class="main-content">
     <div style="background-color: #8b5cf6; padding: 10px 20px; color: white;">
-    <div class="d-flex justify-content-between align-items-center flex-wrap">
-        
+<div class="d-flex justify-content-between align-items-center flex-wrap">
         <div class="d-flex align-items-center">
             <span style="font-size: 1.4rem; font-weight: bold; color: white; text-decoration: none;">
                 <i class="fas fa-heart-pulse me-2"></i>CareLink
             </span>
         </div>
-
-        <div class="d-none d-lg-flex align-items-center" style="gap: 20px;">
-            <a href="#" style="color: white; text-decoration: none; font-size: 0.9rem;">Home</a>
-            <a href="services.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Services</a>
-            <a href="pricing.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Pricing Plan</a>
-            <a href="service-area.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Service Area</a>
-            <a href="gallery.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Gallery</a>
-            <a href="about.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">About Us</a>
-            <a href="pages/blog.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Blog</a>
-            <a href="oxygen.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Oxygen Cylinder</a>
-            <a href="contact.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Contact Us</a>
-        </div>
-
-        <div>
-            <a href="pages/register.html" class="btn btn-outline-light btn-sm" style="border-radius: 20px; padding: 5px 20px;">Login</a>
-        </div>
-
+    <div class="d-none d-lg-flex align-items-center" style="gap: 20px;">
+            <a href="../index.html" style="color: white; text-decoration: none; font-size: 0.9rem;">Home</a>
+            <a href="../services.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Services</a>
+            <a href="../pricing.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Pricing Plan</a>
+            <a href="../service-area.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Service Area</a>
+            <a href="../gallery.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Gallery</a>
+            <a href="../about.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">About Us</a>
+            <a href="../pages/blog.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Blog</a>
+            <a href="../oxygen.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Oxygen Cylinder</a>
+            <a href="../contact.html" style="color: rgba(255, 255, 255, 0.8); text-decoration: none; font-size: 0.9rem;">Contact Us</a>
     </div>
+        <div>
+        <a href="../pages/register.html" class="btn btn-outline-light btn-sm" style="border-radius: 20px; padding: 5px 20px;">Login</a>
+        </div>
+</div>
 </div>
 <div style="background: linear-gradient(135deg, #7c3aed, #db2777); color: white; padding: 30px; border-radius: 15px; margin: 20px;">
     <h1 style="font-weight: bold; margin-bottom: 10px; font-size: 2.2rem;">Welcome, Admin!</h1>
@@ -837,6 +869,70 @@
           </div>
         </div>
       </div>
+      <!--  Nurses Management Section  -->
+<div id="nursesSection" class="dashboard-card hidden">
+  <div class="card-header bg-primary text-white">
+    <h5 class="card-title text-white">
+      <i class="fas fa-user-md"></i> Create a new nurse account
+    </h5>
+  </div>
+  <div class="card-body">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Nurse name *</label>
+        <input type="text" id="nurseName" class="form-control" placeholder="Example: Sima Begum">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Email *</label>
+        <input type="email" id="nurseEmail" class="form-control" placeholder="nurse@carelink.com">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Phone number</label>
+        <input type="tel" id="nursePhone" class="form-control" placeholder="01XXXXXXXXX">
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-bold">Password *</label>
+        <input type="password" id="nursePassword" class="form-control" placeholder="Password">
+      </div>
+      <div class="col-md-12 mt-4">
+        <button class="btn btn-success" onclick="createNurseAccount()">
+          <i class="fas fa-plus"></i> Create nurse account
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Table showing list of nurses -->
+<div id="nursesListSection" class="dashboard-card hidden mt-4">
+  <div class="card-header">
+    <h5 class="card-title">
+      <i class="fas fa-list"></i> List of current nurses
+    </h5>
+    <button class="btn btn-sm btn-outline-primary" onclick="loadAllNurses()">
+      <i class="fas fa-sync"></i> Refresh
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-modern">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="nursesList">
+          <tr><td colspan="6" class="empty-state">Loading...</td</tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
      <div id="servicesSectionWrapper">
     
     <div class="card mb-4 shadow-sm">
@@ -1044,6 +1140,155 @@
           </div>
         </div>
       </div>
+
+      <div id="refund-sectionSection" class="dashboard-card hidden">
+   <div class="card-header">
+      <h5 class="card-title">Refund Requests</h5>
+      <button class="btn btn-modern" onclick="loadRefundRequests()">Refresh</button>
+   </div>
+   <div class="card-body">
+      <div class="table-responsive">
+         <table class="table table-modern">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Patient Phone</th>
+                    <th>Nurse</th>
+                    <th>Nurse Phone</th>
+                    <th>Service</th>
+                    <th>Amount (BDT)</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="refund-table-body">
+                <tr><td colspan="10">Loading...</td></tr>
+            </tbody>
+         </table>
+      </div>
+   </div>
+</div>
+<!-- Settings Section with Tabs -->
+<div id="settingsSection" class="dashboard-card hidden">
+  <div class="card-header">
+    <h5 class="card-title">
+      <i class="fas fa-cog"></i> Admin Settings
+    </h5>
+  </div>
+  <div class="card-body">
+    <!-- Tabs Navigation -->
+    <ul class="nav nav-tabs mb-4" id="settingsTab" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab">Profile</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="notifications-tab" data-bs-toggle="tab" data-bs-target="#notifications" type="button" role="tab">Notifications</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="site-tab" data-bs-toggle="tab" data-bs-target="#site" type="button" role="tab">Site Settings</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="theme-tab" data-bs-toggle="tab" data-bs-target="#theme" type="button" role="tab">Theme</button>
+      </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      <!-- Profile Tab -->
+      <div class="tab-pane fade show active" id="profile" role="tabpanel">
+        <form id="profileForm">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-control" id="profileName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" id="profileEmail" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Current Password (required to change email or password)</label>
+            <input type="password" class="form-control" id="currentPassword" placeholder="Enter current password">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New Password (optional)</label>
+            <input type="password" class="form-control" id="newPassword" placeholder="Leave blank to keep unchanged">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm New Password</label>
+            <input type="password" class="form-control" id="confirmNewPassword">
+          </div>
+          <button type="submit" class="btn btn-modern">Update Profile</button>
+        </form>
+      </div>
+
+      <!-- Notifications Tab -->
+      <div class="tab-pane fade" id="notifications" role="tabpanel">
+        <form id="notifPrefsForm">
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="emailNotifications">
+            <label class="form-check-label">Enable Email Notifications</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="notifyBooking">
+            <label class="form-check-label">New Booking / Appointment</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="notifyRefund">
+            <label class="form-check-label">Refund Request</label>
+          </div>
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="notifyContact">
+            <label class="form-check-label">Contact Message</label>
+          </div>
+          <button type="submit" class="btn btn-modern mt-3">Save Notification Preferences</button>
+        </form>
+      </div>
+
+      <!-- Site Settings Tab -->
+      <div class="tab-pane fade" id="site" role="tabpanel">
+        <form id="siteSettingsForm">
+          <div class="mb-3">
+            <label class="form-label">Site Name</label>
+            <input type="text" class="form-control" id="siteName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Logo URL (or path)</label>
+            <input type="text" class="form-control" id="siteLogo" placeholder="/img/logo.png">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contact Phone</label>
+            <input type="text" class="form-control" id="contactPhone">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contact Email</label>
+            <input type="email" class="form-control" id="contactEmail">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Contact Address</label>
+            <textarea class="form-control" id="contactAddress" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-modern">Save Site Settings</button>
+        </form>
+      </div>
+
+      <!-- Theme Tab -->
+      <div class="tab-pane fade" id="theme" role="tabpanel">
+        <div class="mb-3">
+          <label class="form-label">Dashboard Theme</label>
+          <select class="form-select" id="themeSelect">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+          </select>
+        </div>
+        <button class="btn btn-modern" id="saveThemeBtn">Apply Theme</button>
+        <div class="alert alert-info mt-3">Theme preference is saved in your browser. Other admins can choose their own.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
       <div class="dashboard-card hidden" id="blogsSection">
         <div class="card-header">
           <h5 class="card-title">
@@ -1251,7 +1496,7 @@
     </div>
   </div>
 </div>
-
+    
 
   <div class="modal fade" id="extraModal" tabindex="-1" aria-labelledby="extraModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -1268,75 +1513,136 @@
   </div>
    <!-- Footer -->
   <footer class="footer">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-4 mb-4">
-          <div class="footer-brand">
-            <i class="fas fa-heart-pulse me-2"></i>CareLink
-          </div>
-          <p class="mb-4">
-            Providing compassionate healthcare services with dignity, respect,
-            and personalized attention for over 15 years.
-          </p>
-          <div class="social-links">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-twitter"></i></a>
-            <a href="#"><i class="fab fa-linkedin-in"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-          </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="footer-brand">
+          <i class="fas fa-heart-pulse me-2"></i>CareLink
         </div>
-        <div class="col-lg-2 col-md-6 mb-4">
-          <h5 class="mb-3">Services</h5>
-          <div class="footer-links">
-            <a href="services (2).html">Home Care</a>
-            <a href="services (2).html">Skilled Nursing</a>
-            <a href="services (2).html">Rehabilitation</a>
-            <a href="services (2).html">Palliative Care</a>
-            <a href="services (2).html">Family Support</a>
-            <a href="oxygen-cylinder.html">Oxygen Cylinder</a>
-          </div>
-        </div>
-        <div class="col-lg-2 col-md-6 mb-4">
-          <h5 class="mb-3">Company</h5>
-          <div class="footer-links">
-            <a href="about.html">About Us</a>
-            <a href="#">Our Team</a>
-            <a href="#">Careers</a>
-            <a href="#">News</a>
-            <a href="pages/blog.html">Blog</a>
-          </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-          <h5 class="mb-3">Contact Info</h5>
-          <div class="footer-links">
-            <a href="tel:+8801234567890"><i class="fas fa-phone me-2"></i>+880 1234-567890</a>
-            <a href="mailto:info@carelink.com"><i class="fas fa-envelope me-2"></i>info@carelink.com</a>
-            <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Dhaka, Bangladesh</a>
-            <a href="#"><i class="fas fa-clock me-2"></i>24/7 Available</a>
-          </div>
+        <p class="mb-4">
+          Providing compassionate healthcare services with dignity, respect,
+          and personalized attention for over 15 years.
+        </p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
-      <hr style="border-color: rgba(255, 255, 255, 0.1)" />
-      <div class="row">
-        <div class="col-md-6">
-          <p class="mb-0">&copy; 2025 CareLink. All rights reserved.</p>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="mb-3">Services</h5>
+        <div class="footer-links">
+          <a href="../services.html">Home Care</a>
+          <a href="../services.html">Skilled Nursing</a>
+          <a href="../services.html">Rehabilitation</a>
+          <a href="../services.html">Palliative Care</a>
+          <a href="../services.html">Family Support</a>
+          <a href="../oxygen.html">Oxygen Cylinder</a>
         </div>
-        <div class="col-md-6 text-md-end">
-          <p class="mb-0">Privacy Policy | Terms of Service</p>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5 class="mb-3">Company</h5>
+        <div class="footer-links">
+          <a href="../about.html">About Us</a>
+          <a href="#">Our Team</a>
+          <a href="#">Careers</a>
+          <a href="#">News</a>
+          <a href="../pages/blog.html">Blog</a>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h5 class="mb-3">Contact Info</h5>
+        <div class="footer-links">
+          <a href="tel:+8801234567890"><i class="fas fa-phone me-2"></i>+880 1234-567890</a>
+          <a href="mailto:info@carelink.com"><i class="fas fa-envelope me-2"></i>info@carelink.com</a>
+          <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Dhaka, Bangladesh</a>
+          <a href="#"><i class="fas fa-clock me-2"></i>24/7 Available</a>
         </div>
       </div>
     </div>
-  </footer>
+    <hr style="border-color: rgba(255,255,255,0.1)">
+    <div class="row">
+      <div class="col-md-6">
+        <p class="mb-0">&copy; 2025 CareLink. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="mb-0">Privacy Policy | Terms of Service</p>
+      </div>
+    </div>
+  </div>
+</footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
   <script>
+    // Token check - page load time
+const token = localStorage.getItem('token');
+const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+if (!token || !user || user.role !== 'admin') {
+    alert("Please login first!");
+    window.location.href = 'login.html';
+}
     const API_BASE_URL = "http://localhost:5000/api";
 
 let currentUser = null;
 const customModal = new bootstrap.Modal(document.getElementById('customModal'), {
     backdrop: 'static'
 });
+const nursesStatic = [
+    { name: "Mst. Rahima", phone: "01712888888", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
+    { name: "Sultana Akter", phone: "01823909090", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
+    { name: "Ayesha Khatun", phone: "01911100000", service: "Basic Care (Daily)", amount: "15000 tk", status: "Active" },
+    { name: "Farida Begum", phone: "01678898989", service: "Child Care", amount: "1000 tk per day", status: "Active" },
+    { name: "Salma Islam", phone: "01552100100", service: "Physiotherapy", amount: "10000 tk", status: "Active" },
+    { name: "Rina Parvin", phone: "01722111111", service: "Stroke Recovery", amount: "7000 tk", status: "Active" },
+    { name: "Fatema Tuz Zohra", phone: "01301110110", service: "Speech Therapy", amount: "7000 tk", status: "Active" },
+    { name: "Lipia Khatun", phone: "01402100010", service: "Pain Management", amount: "4000 tk", status: "Active" },
+    { name: "Shahnaz Parvin", phone: "01881222222", service: "Emotional Support", amount: "3000 tk", status: "Active" },
+    { name: "Jahanara Begum", phone: "01991999999", service: "End-of-Life Care", amount: "30000 tk", status: "Active" },
+    { name: "Oxy Supplier 1", phone: "01711-223344", service: "Cylinder Delivery", amount: "3500 tk", status: "Active" },
+    { name: "Oxy Supplier 2", phone: "01712335566", service: "Concentrator Rental", amount: "2500 tk", status: "Active" },
+    { name: "Oxy Supplier 3", phone: "01788999910", service: "Emergency Setup", amount: "1500 tk", status: "Active" },
+    { name: "Rokeya Sultana", phone: "01521100100", service: "Full-day Nursing", amount: "1000 tk per day", status: "Active" },
+    { name: "Taslima Akter", phone: "01622100000", service: "Night Shift Care", amount: "800 tk per day", status: "Active" },
+    { name: "Monowara Begum", phone: "01755888889", service: "Live-in Caregiver", amount: "40000 tk", status: "Active" },
+    { name: "Kulsum Bibi", phone: "01866999100", service: "Elderly Companion", amount: "15000 tk", status: "Active" },
+    { name: "Rabeya Begum", phone: "01977111222", service: "Respite Care", amount: "10000 tk", status: "Active" },
+    { name: "Nasima Akter", phone: "01311989898", service: "Family Counseling", amount: "4000 tk", status: "Active" }
+];
+async function fetchNurseStatusMap() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/all-nurses`);
+        if (!res.ok) throw new Error('API response not ok');
+        const nursesFromDB = await res.json();
+        const statusMap = {};
+        nursesFromDB.forEach(n => { statusMap[n.name] = n.status; });
+        return statusMap;
+    } catch (err) {
+        console.error("Status load failed, all Active will be shown:", err);
+        return {};
+    }
+}
+async function renderAdminNurseTable() {
+    const tbody = document.getElementById("adminNurseList");
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="5" class="text-center">Loading...</td><td class="hidden"></td></tr>';
+    const statusMap = await fetchNurseStatusMap();
+    const nursesWithStatus = nursesStatic.map(nurse => ({
+        ...nurse,
+        status: statusMap[nurse.name] || 'Active'
+    }));
+    tbody.innerHTML = nursesWithStatus.map(n => `
+        <tr>
+            <td class="px-2">${n.name}</td>
+            <td class="px-2">${n.phone}</td>
+            <td class="px-2">${n.service}</td>
+            <td class="px-2 fw-bold text-primary">${n.amount}</td>
+            <td class="px-2"><span class="badge ${n.status === 'Active' ? 'bg-success' : 'bg-secondary'}">${n.status}</span></td>
+        </tr>
+    `).join('');
+}
 
 // ======================= Demo data =======================
 const demoData = {
@@ -1430,11 +1736,28 @@ function showSection(section) {
   document.querySelectorAll(".dashboard-card, #dashboardSection").forEach((el) => {
     el.classList.add("hidden");
   });
+  //  To show the nurses the section
+  if (document.getElementById("nursesSection")) {
+    document.getElementById("nursesSection").classList.add("hidden");
+  }
+  if (document.getElementById("nursesListSection")) {
+    document.getElementById("nursesListSection").classList.add("hidden");
+  }
   if (document.getElementById("servicesSectionWrapper")) {
     document.getElementById("servicesSectionWrapper").style.display = (section === 'services') ? 'block' : 'none';
   }
   const targetSection = document.getElementById(`${section}Section`);
   if (targetSection) targetSection.classList.remove("hidden");
+   //  Nurses section special handling for this
+  if (section === 'nurses') {
+    if (document.getElementById("nursesSection")) {
+      document.getElementById("nursesSection").classList.remove("hidden");
+    }
+    if (document.getElementById("nursesListSection")) {
+      document.getElementById("nursesListSection").classList.remove("hidden");
+    }
+    loadAllNurses();
+  }
   document.querySelectorAll(".nav-link").forEach((el) => el.classList.remove("active"));
   const activeLink = document.querySelector(`.nav-link[onclick*="showSection('${section}')"]`);
   if (activeLink) activeLink.classList.add("active");
@@ -1450,7 +1773,15 @@ function showSection(section) {
     case "nursePayments": loadNursePayments(); break;
     case "blogs": loadBlogs(); break;
     case "contactMessages": loadContactMessages(); break;
+    case "refund-section": loadRefundRequests(); break;
     case "notifications": loadNotifications(); break;
+    case "settings":   
+    loadAdminProfile();
+    loadNotifPrefs();
+    loadSiteSettings();
+    loadThemePreference();
+    break;
+    
   }
 }
 
@@ -1584,7 +1915,158 @@ async function createUser() {
     }
   }, false, "createUserForm");
 }
+// ======================= Nurse Management Functions =======================
+async function createNurseAccount() {
+    const name = document.getElementById('nurseName').value;
+    const email = document.getElementById('nurseEmail').value;
+    const phone = document.getElementById('nursePhone').value;
+    const password = document.getElementById('nursePassword').value;
+    const token = localStorage.getItem('token');
+    
+    if (!name || !email || !password) {
+        alert("name, email and password required!");
+        return;
+    }
+    
+    const btn = event.target;
+    const originalText = btn.innerText;
+    btn.innerText = "⏳ Preparing...";
+    btn.disabled = true;
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/admin/create-nurse`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                phone: phone,
+                password: password
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+            alert(` Nurse "${name}" successfully created!\n\nEmail: ${email}\nPassword: ${password}\n\nThe nurse will check her email.`);
+            
+            // Form reset
+            document.getElementById('nurseName').value = '';
+            document.getElementById('nurseEmail').value = '';
+            document.getElementById('nursePhone').value = '';
+            document.getElementById('nursePassword').value = '';
+            
+            // Refresh list
+            loadAllNurses();
+        } else {
+            alert(" error: " + (data.error || "Failed to create a nurse"));
+        }
+    } catch (error) {
+        console.error("Create nurse error:", error);
+        alert(" Network error: " + error.message);
+    } finally {
+        btn.innerText = originalText;
+        btn.disabled = false;
+    }
+}
 
+async function loadAllNurses() {
+    const token = localStorage.getItem('token');
+    const tbody = document.getElementById('nursesList');
+    tbody.innerHTML = '<tr><td colspan="6" class="empty-state"><i class="fas fa-spinner fa-spin"></i> Loading...<\/td><\/tr>';
+    
+    try {
+        const response = await fetch(`${API_BASE_URL}/admin/nurses`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (!response.ok) throw new Error("Failed to load nurses");
+        
+        const nurses = await response.json();
+        
+        if (!nurses.length) {
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-state">No nurse found<\/td><\/tr>';
+            return;
+        }
+        
+        // Mapping correctly here
+        let html = '';
+        nurses.forEach(n => {
+            const statusText = (n.is_online == 1) ? 'Online' : 'Offline';
+            const statusBadgeClass = (n.is_online == 1) ? 'bg-success' : 'bg-secondary';
+            html += `
+                <tr>
+                    <td>${n.id}<\/td>
+                    <td>${n.name}<\/td>
+                    <td>${n.email}<\/td>
+                    <td>${n.phone || 'N/A'}<\/td>
+                    <td><span class="badge ${statusBadgeClass}">${statusText}<\/span><\/td>
+                    <td>
+                        <button class="action-btn delete" onclick="deleteNurse(${n.id})">Delete</button>
+                        <button class="action-btn edit" onclick="resetNursePassword(${n.id})">Password reset</button>
+                    <\/td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    } catch (err) {
+        console.error("Load nurses error:", err);
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-state text-danger">Failed to load<\/td><\/tr>';
+    }
+}
+async function deleteNurse(nurseId) {
+    if (!confirm("Are you sure you want to delete this nurse?")) return;
+    
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch(`${API_BASE_URL}/admin/nurse/${nurseId}`, {
+            method: 'DELETE',
+            headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (response.ok) {
+            alert(" Nurse has been deleted!");
+            loadAllNurses();
+        } else {
+            const data = await response.json();
+            alert(" Error: " + (data.error || "Failed to delete"));
+        }
+    } catch (err) {
+        alert(" Network error: " + err.message);
+    }
+}
+
+async function resetNursePassword(nurseId) {
+    const newPassword = prompt("Enter a new password (minimum 6 characters):");
+    if (!newPassword || newPassword.length < 6) {
+        alert("Password must be at least six characters long!");
+        return;
+    }
+    
+    const token = localStorage.getItem('token');
+    try {
+        const response = await fetch(`${API_BASE_URL}/admin/nurse/${nurseId}/reset-password`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ password: newPassword })
+        });
+        
+        if (response.ok) {
+            alert(" Password reset!");
+        } else {
+            const data = await response.json();
+            alert(" Error: " + (data.error || "Failed to reset"));
+        }
+    } catch (err) {
+        alert(" Network error: " + err.message);
+    }
+}
 // ======================= Appointment =======================
 async function loadAppointments() {
   const tbody = document.getElementById("tblAppointments");
@@ -1719,14 +2201,15 @@ async function assignNurse(appointmentId) {
 async function loadPayments() {
   const tableBody = document.getElementById("paymentsTableBody");
   if (!tableBody) return;
-  tableBody.innerHTML = '<tr><td colspan="5" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+  tableBody.innerHTML = '<tr><td colspan="6" class="text-center"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
   try {
     const response = await fetchWithAuth(`${API_BASE_URL}/payments`);
     const payments = await response.json();
+    console.log("Loaded payments:", payments); // Debug log
     renderPayments(payments);
   } catch (err) {
     console.error("Error loading payments:", err);
-    renderPayments(demoData.payments);
+    tableBody.innerHTML = '<tr><td colspan="6" class="empty-state text-danger">Failed to load payments: ' + err.message + '</td></tr>';
   }
 }
 
@@ -1734,21 +2217,37 @@ function renderPayments(payments) {
   const tableBody = document.getElementById("paymentsTableBody");
   if (!tableBody) return;
   tableBody.innerHTML = "";
-  if (payments.length === 0) {
+  if (!payments || payments.length === 0) {
     tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No payments found</td></tr>';
     return;
   }
+  
+  // Sort by ID descending to show newest first
+  payments.sort((a, b) => b.id - a.id);
+  
   payments.forEach(p => {
     const pStatus = p.status ? p.status.toLowerCase() : 'pending';
     const displayStatus = pStatus === 'unknown' ? 'PAID' : pStatus.toUpperCase();
-    const badgeClass = pStatus === 'unknown' ? 'paid' : pStatus;
+    const badgeClass = pStatus === 'unknown' || pStatus === 'paid' ? 'paid' : pStatus;
+    
+    // Format date properly
+    let paymentDate = '---';
+    if (p.payment_date) {
+      paymentDate = new Date(p.payment_date).toLocaleString();
+    } else if (p.created_at) {
+      paymentDate = new Date(p.created_at).toLocaleString();
+    }
+    
     const tr = document.createElement("tr");
     tr.innerHTML = `
       <td>#${p.id}</td>
-      <td>${p.patient_name || p.patient_id || 'N/A'}</td>
-      <td>$${p.amount}</td>
+      <td>${p.patient_name || p.patient_id || 'Guest User'}</td>
+      <td>${p.amount} BDT</td>
       <td><span class="status-badge ${badgeClass}">${displayStatus}</span></td>
-      <td>${p.payment_date || (p.created_at ? new Date(p.created_at).toLocaleDateString() : '---')}</td>
+      <td>${paymentDate}</td>
+      <td>
+        ${pStatus !== 'paid' ? `<button class="action-btn approve" onclick="markAsPaid(${p.id})">Mark Paid</button>` : ''}
+       </td>
     `;
     tableBody.appendChild(tr);
   });
@@ -1954,25 +2453,27 @@ async function createBlog() {
 
 async function createSampleBlog() {
   try {
-    const sampleBlog = {
-      title: "Sample Blog Post",
-      content: "<p>This is a sample blog post created for demonstration purposes.</p>",
-      excerpt: "A sample blog post for demonstration",
-      category: "General",
-      author_id: 1,
-      status: "published"
-    };
-    await fetchWithAuth(`${API_BASE_URL}/blogs`, {
+    const formData = new FormData();
+    formData.append("title", "Sample Blog Post");
+    formData.append("content", "<p>This is a sample blog post...</p>");
+    formData.append("excerpt", "A sample blog post");
+    formData.append("category", "General");
+    formData.append("author_id", "78");   //  Admin ID 78 or 20 or 18
+    formData.append("status", "published");
+
+    const token = localStorage.getItem("token");
+    const response = await fetch(`${API_BASE_URL}/blogs`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(sampleBlog),
+      headers: { "Authorization": `Bearer ${token}` },
+      body: formData
     });
+
+    if (!response.ok) throw new Error("Failed");
     loadBlogs();
     loadDashboardStats();
-    showModal("Success", "Sample blog created successfully");
+    showModal("Success", "Sample blog created");
   } catch (err) {
-    console.error("Error creating sample blog:", err);
-    showModal("Error", "Failed to create sample blog");
+    showModal("Error", "Failed to create sample blog: " + err.message);
   }
 }
 
@@ -2141,7 +2642,76 @@ async function viewContactMessage(messageId) {
     showModal("Error", "Failed to load message details");
   }
 }
+async function loadRefundRequests() {
+  const tbody = document.getElementById("refund-table-body");
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="10"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+  try {
+    const res = await fetch(`${API_BASE_URL}/refunds`);
+    if (!res.ok) throw new Error("Network error");
+    const refunds = await res.json();
+    if (!refunds.length) {
+      tbody.innerHTML = '<tr><td colspan="10">No refund requests found</td></tr>';
+      return;
+    }
+    tbody.innerHTML = '';
+    refunds.forEach(r => {
+      let statusClass = 'warning';
+      if (r.status === 'approved') statusClass = 'success';
+      if (r.status === 'rejected') statusClass = 'danger';
+      const actions = (r.status === 'pending')
+        ? `<button class="btn btn-sm btn-success me-1" onclick="processRefund(${r.id}, 'approved')">Approve</button>
+           <button class="btn btn-sm btn-danger" onclick="processRefund(${r.id}, 'rejected')">Reject</button>`
+        : '<span class="text-muted">Processed</span>';
+      tbody.innerHTML += `
+        <tr>
+          <td>${r.id}</td>
+          <td>${escapeHtml(r.patient_name)}</td>
+          <td>${r.patient_phone || '—'}</td>
+<td>${r.nurse_name || '—'}</td>
+<td>${r.nurse_phone || '—'}</td>
+<td>${r.service || '—'}</td>
+          <td>${r.amount} BDT</td>
+          <td>${escapeHtml(r.reason)}</td>
+          <td><span class="badge bg-${statusClass}">${r.status.toUpperCase()}</span></td>
+          <td>${actions}</td>
+        </tr>
+      `;
+    });
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = '<tr><td colspan="10" class="text-danger">Error loading refunds</td></tr>';
+  }
+}
+async function processRefund(refundId, newStatus) {
+  if (!confirm(`Are you sure you want to ${newStatus} this refund request?`)) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/refunds/${refundId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: newStatus })
+    });
+    if (res.ok) {
+      alert(`Refund ${newStatus} successfully!`);
+      loadRefundRequests();
+    } else {
+      const err = await res.json();
+      alert('Error: ' + err.error);
+    }
+  } catch (err) {
+    alert('Network error: ' + err.message);
+  }
+}
 
+function escapeHtml(str) {
+  if (!str) return "";
+  return str.replace(/[&<>]/g, function(m) {
+    if (m === '&') return '&amp;';
+    if (m === '<') return '&lt;';
+    if (m === '>') return '&gt;';
+    return m;
+  });
+}
 // ======================= Notification =======================
 async function loadNotifications() {
   const tbody = document.getElementById("tblNotifications");
@@ -2188,7 +2758,152 @@ async function deleteNotification(id) {
     loadNotifications();
   }
 }
+async function loadAdminProfile() {
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/profile`);
+    const admin = await res.json();
+    document.getElementById("profileName").value = admin.name;
+    document.getElementById("profileEmail").value = admin.email;
+  } catch (err) {
+    console.error("Load profile error:", err);
+  }
+}
 
+document.getElementById("profileForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const name = document.getElementById("profileName").value.trim();
+  const email = document.getElementById("profileEmail").value.trim();
+  const oldPassword = document.getElementById("currentPassword").value;
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmNew = document.getElementById("confirmNewPassword").value;
+
+  if (newPassword && newPassword !== confirmNew) {
+    alert("New passwords do not match");
+    return;
+  }
+  if (newPassword && newPassword.length < 6) {
+    alert("New password must be at least 6 characters");
+    return;
+  }
+  // If changing email or password, old password is required
+  if ((email !== localStorage.getItem("user")?.email || newPassword) && !oldPassword) {
+    alert("Current password is required to change email or password");
+    return;
+  }
+
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/profile`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, oldPassword, newPassword })
+    });
+    const data = await res.json();
+    if (res.ok) {
+      localStorage.setItem("user", JSON.stringify(data.user));
+      localStorage.setItem("token", data.token);
+      document.getElementById("adminName").innerText = data.user.name;
+      document.getElementById("adminAvatar").innerText = data.user.name.charAt(0);
+      alert("Profile updated! You may need to re-login if token expired.");
+      // Clear password fields
+      document.getElementById("currentPassword").value = "";
+      document.getElementById("newPassword").value = "";
+      document.getElementById("confirmNewPassword").value = "";
+    } else {
+      alert("Error: " + data.error);
+    }
+  } catch (err) {
+    alert("Network error: " + err.message);
+  }
+});
+async function loadNotifPrefs() {
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/notification-prefs`);
+    const prefs = await res.json();
+    document.getElementById("emailNotifications").checked = prefs.email_notifications;
+    document.getElementById("notifyBooking").checked = prefs.notify_on_booking;
+    document.getElementById("notifyRefund").checked = prefs.notify_on_refund;
+    document.getElementById("notifyContact").checked = prefs.notify_on_contact;
+  } catch (err) {
+    console.error("Load notif prefs error:", err);
+  }
+}
+
+document.getElementById("notifPrefsForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    email_notifications: document.getElementById("emailNotifications").checked,
+    notify_on_booking: document.getElementById("notifyBooking").checked,
+    notify_on_refund: document.getElementById("notifyRefund").checked,
+    notify_on_contact: document.getElementById("notifyContact").checked
+  };
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/notification-prefs`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) alert("Notification preferences saved!");
+    else throw new Error(await res.text());
+  } catch (err) {
+    alert("Failed to save: " + err.message);
+  }
+});
+async function loadSiteSettings() {
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/site-settings`);
+    const settings = await res.json();
+    document.getElementById("siteName").value = settings.site_name || "";
+    document.getElementById("siteLogo").value = settings.site_logo || "";
+    document.getElementById("contactPhone").value = settings.contact_phone || "";
+    document.getElementById("contactEmail").value = settings.contact_email || "";
+    document.getElementById("contactAddress").value = settings.contact_address || "";
+  } catch (err) {
+    console.error("Load site settings error:", err);
+  }
+}
+
+document.getElementById("siteSettingsForm")?.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    site_name: document.getElementById("siteName").value,
+    site_logo: document.getElementById("siteLogo").value,
+    contact_phone: document.getElementById("contactPhone").value,
+    contact_email: document.getElementById("contactEmail").value,
+    contact_address: document.getElementById("contactAddress").value
+  };
+  try {
+    const res = await fetchWithAuth(`${API_BASE_URL}/admin/site-settings`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (res.ok) alert("Site settings saved!");
+    else throw new Error(await res.text());
+  } catch (err) {
+    alert("Failed to save: " + err.message);
+  }
+});
+function loadThemePreference() {
+  const theme = localStorage.getItem("adminTheme") || "light";
+  document.getElementById("themeSelect").value = theme;
+  applyTheme(theme);
+}
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.body.classList.add("dark-theme");
+    // You need to add dark theme CSS separately (optional)
+  } else {
+    document.body.classList.remove("dark-theme");
+  }
+}
+
+document.getElementById("saveThemeBtn")?.addEventListener("click", () => {
+  const theme = document.getElementById("themeSelect").value;
+  localStorage.setItem("adminTheme", theme);
+  applyTheme(theme);
+  alert("Theme applied! Page will remember your choice next time.");
+});
 // ======================= Report =======================
 async function loadReports() {
   const reportContent = document.getElementById("reportContent");
@@ -2264,6 +2979,7 @@ function handleAdminServiceChange() {
   }
   if (main === "skilled-nursing") {
     nurseWrapper.style.display = "block";
+    /*
     const nurses = [
       { name: "Mst. Rahima", phone: "01712-XXXXXX", service: "Premium Care (Weekly)", amount: "25000 tk", status: "Active" },
       { name: "Sultana Akter", phone: "01823-XXXXXX", service: "Complete Care (Monthly)", amount: "40000 tk", status: "Active" },
@@ -2289,7 +3005,8 @@ function handleAdminServiceChange() {
     tbody.innerHTML = "";
     nurses.forEach(n => {
       tbody.innerHTML += `<tr><td>${n.name}</td><td>${n.phone}</td><td>${n.service}</td><td>${n.amount}</td><td>${n.status}</td></tr>`;
-    });
+    }); */
+    renderAdminNurseTable();
   }
 }
 

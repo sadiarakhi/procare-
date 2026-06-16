@@ -49,6 +49,20 @@
             margin-top: 70px;
             width: calc(100% - var(--sidebar-width));
         }
+        /*  Add this to the existing CSS */
+#notificationBell {
+    transition: transform 0.2s;
+}
+#notificationBell:hover {
+    transform: scale(1.1);
+}
+.notification-item {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.notification-item:hover {
+    background: #f8f9fa !important;
+}
         .content-area { padding: 30px; }
         .user-info-bar {
             background: white; border-radius: 15px; padding: 15px 25px;
@@ -83,16 +97,16 @@
             <i class="fas fa-heart-pulse"></i> CareLink
         </a>
         <nav class="nav-menu d-none d-lg-flex">
-            <a href="index.html">Home</a>
-            <a href="services.html">Services</a>
-            <a href="pricing.html">Pricing Plan</a>
-            <a href="service-area.html">Service Area</a>
-            <a href="gallery.html">Gallery</a>
-            <a href="about.html">About Us</a>
-            <a href="blog.html">Blog</a>
-            <a href="oxygen.html">Oxygen Cylinder</a>
-            <a href="contact.html">Contact Us</a>
-        </nav>
+    <a href="../index.html">Home</a>
+    <a href="../services.html">Services</a>
+    <a href="../pricing.html">Pricing Plan</a>
+    <a href="../service-area.html">Service Area</a>
+    <a href="../gallery.html">Gallery</a>
+    <a href="../about.html">About Us</a>
+    <a href="../pages/blog.html">Blog</a>
+    <a href="../oxygen.html">Oxygen Cylinder</a>
+    <a href="../contact.html">Contact Us</a>
+</nav>
     </header>
 
     <div class="sidebar">
@@ -108,24 +122,46 @@
 
     <div class="main-wrapper">
         <main class="content-area">
-            <div class="user-info-bar">
-                <div class="d-flex align-items-center gap-3">
-                    <div style="width: 45px; height: 45px; background: #4318ff; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-user-nurse"></i>
-                    </div>
-                    <div>
-                        <span class="fw-bold d-block" id="nurseLabel">Nurse</span>
-                        <small class="text-success">● Online</small>
-                    </div>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                    <select class="form-select form-select-sm w-auto">
-                        <option>Active (Available)</option>
-                        <option>Offline</option>
-                    </select>
-                    <button class="btn btn-danger btn-sm px-4 rounded-pill" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
-                </div>
-            </div>
+           <div class="user-info-bar">
+    <div class="d-flex align-items-center gap-3">
+        <div style="width: 45px; height: 45px; background: #4318ff; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-user-nurse"></i>
+        </div>
+        <div>
+            <span class="fw-bold d-block" id="nurseLabel">Nurse</span>
+            <small class="text-success">● Online</small>
+        </div>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <!-- 🔔 Notification bell added (here) -->
+        <div class="position-relative me-2" style="cursor: pointer;" id="notificationBell">
+            <i class="fas fa-bell fs-5 text-dark"></i>
+            <span id="notificationBadge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 10px; display: none;">
+                0
+            </span>
+        </div>
+        <!-- Notification bell is over -->
+        
+        <select class="form-select form-select-sm w-auto" id="statusSelect">
+    <option value="1">Active (Available)</option>
+    <option value="0">Offline</option>
+</select>
+        <button class="btn btn-danger btn-sm px-4 rounded-pill" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</button>
+    </div>
+</div>
+
+<!-- Notifications dropdown menu (user-info-bar just below) -->
+<div id="notificationDropdown" class="dropdown-menu p-0" style="width: 350px; max-height: 400px; overflow-y: auto; display: none; position: absolute; right: 20px; top: 130px; z-index: 9999;">
+    <div class="card border-0 shadow-lg">
+        <div class="card-header bg-primary text-white fw-bold">
+            <i class="fas fa-bell me-2"></i> Notification
+            <button class="btn btn-sm btn-light float-end" id="markAllReadBtn">All read</button>
+        </div>
+        <div class="card-body p-0" id="notificationList">
+            <div class="text-center p-4 text-muted">Loading...</div>
+        </div>
+    </div>
+</div>
 
             <div class="welcome-banner">
                 <h2 class="fw-bold">Welcome, <span id="nurseName">Nurse</span>!</h2>
@@ -169,48 +205,58 @@
         </main>
 
         <footer class="footer">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-4 mb-4">
-                        <div class="footer-logo mb-3" style="font-size: 22px; font-weight: bold;"><i class="fas fa-heart-pulse"></i> CareLink</div>
-                        <p>Providing compassionate healthcare services with dignity, respect, and personalized attention for over 15 years.</p>
-                        <div class="footer-socials">
-                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
-                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                            <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-                        </div>
-                    </div>
-                    <div class="col-md-2 mb-4">
-                        <h6>Services</h6>
-                        <ul class="list-unstyled">
-                            <li>Home Care</li><li>Skilled Nursing</li><li>Rehabilitation</li><li>Palliative Care</li><li>Family Support</li><li>Oxygen Cylinder</li>
-                        </ul>
-                    </div>
-                    <div class="col-md-2 mb-4">
-                        <h6>Company</h6>
-                        <ul class="list-unstyled">
-                            <li>About Us</li><li>Our Team</li><li>Careers</li><li>Blog</li>
-                        </ul>
-                    </div>
-                    <div class="col-md-4 mb-4">
-                        <h6>Contact Info</h6>
-                        <p><i class="fas fa-phone me-2"></i> +880 1234-567890</p>
-                        <p><i class="fas fa-envelope me-2"></i> info@carelink.com</p>
-                        <p><i class="fas fa-map-marker-alt me-2"></i> Dhaka, Bangladesh</p>
-                        <p><i class="fas fa-clock me-2"></i> 24/7 Available</p>
-                    </div>
-                </div>
-                <hr class="border-secondary my-4">
-                <div class="d-flex justify-content-between small text-white-50">
-                    <span>© 2026 CareLink. All rights reserved.</span>
-                    <div>
-                        <a href="#" class="text-white-50 text-decoration-none me-3">Privacy Policy</a>
-                        <a href="#" class="text-white-50 text-decoration-none">Terms of Service</a>
-                    </div>
-                </div>
-            </div>
-        </footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 mb-4">
+        <div class="footer-brand">
+          <i class="fas fa-heart-pulse me-2"></i>CareLink
+        </div>
+        <p class="mb-4">Providing compassionate healthcare services...</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5>Services</h5>
+        <div class="footer-links">
+          <a href="../services.html">Home Care</a>
+          <a href="../services.html">Skilled Nursing</a>
+          <a href="../services.html">Rehabilitation</a>
+          <a href="../services.html">Palliative Care</a>
+          <a href="../services.html">Family Support</a>
+          <a href="../oxygen.html">Oxygen Cylinder</a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5>Company</h5>
+        <div class="footer-links">
+          <a href="../about.html">About Us</a>
+          <a href="#">Our Team</a>
+          <a href="#">Careers</a>
+          <a href="#">News</a>
+          <a href="../pages/blog.html">Blog</a>
+        </div>
+      </div>
+      <div class="col-lg-4 mb-4">
+        <h5>Contact Info</h5>
+        <div class="footer-links">
+          <a href="tel:+8801234567890"><i class="fas fa-phone me-2"></i>+880 1234-567890</a>
+          <a href="mailto:info@carelink.com"><i class="fas fa-envelope me-2"></i>info@carelink.com</a>
+          <a href="#"><i class="fas fa-map-marker-alt me-2"></i>Dhaka, Bangladesh</a>
+          <a href="#"><i class="fas fa-clock me-2"></i>24/7 Available</a>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <div class="row">
+      <div class="col-md-6">&copy; 2025 CareLink. All rights reserved.</div>
+      <div class="col-md-6 text-md-end">Privacy Policy | Terms of Service</div>
+    </div>
+  </div>
+</footer>
     </div>
 
     <script>
@@ -304,24 +350,158 @@
             payTable.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-danger">Network error loading payments</td</tr>';
         }
     }
+    // Loading the nurse's current status
+    async function loadNurseStatus() {
+        if (!nurseData || !nurseData.id) return;
+        try {
+            const res = await fetch(`${API}/nurse/status/${nurseData.id}`, {
+                headers: { 'Authorization': `Bearer ${localStorage.getItem('token')}` }
+            });
+            if (res.ok) {
+                const data = await res.json();
+                const select = document.getElementById('statusSelect');
+                if (select) {
+                    select.value = data.is_online ? "1" : "0";
+                }
+            } else {
+                console.error("Status load failed");
+            }
+        } catch (err) {
+            console.error("Error loading status:", err);
+        }
+    }
 
-    // Attach event listeners
-    document.addEventListener('DOMContentLoaded', () => {
-        // Event on logout button
-        const logoutBtn = document.getElementById('logoutBtn');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', handleLogout);
+    // Updating status
+    async function updateNurseStatus(isOnline) {
+        if (!nurseData || !nurseData.id) return;
+        try {
+            const res = await fetch(`${API}/nurse/status/${nurseData.id}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${localStorage.getItem('token')}`
+                },
+                body: JSON.stringify({ is_online: isOnline })
+            });
+            if (!res.ok) throw new Error('Status update failed');
+            console.log(`Status changed: ${isOnline ? 'Online' : 'Offline'}`);
+        } catch (err) {
+            console.error("Status update error:", err);
+            alert("Status could not be changed. Please try again.");
         }
-        
-        // Refresh button event
-        const refreshBtn = document.getElementById('refreshAppointmentsBtn');
-        if (refreshBtn) {
-            refreshBtn.addEventListener('click', loadData);
+    }
+// ========== Loading nurse notifications ==========
+async function loadNurseNotifications() {
+    try {
+        const res = await fetch(`${API}/nurse-notifications/${nurseData.id}`);
+        if (res.ok) {
+            const notifications = await res.json();
+            const unreadCount = notifications.filter(n => !n.is_read).length;
+            
+            // Badge update
+            const badge = document.getElementById('notificationBadge');
+            if (unreadCount > 0) {
+                badge.style.display = 'inline-block';
+                badge.innerText = unreadCount > 9 ? '9+' : unreadCount;
+            } else {
+                badge.style.display = 'none';
+            }
+            
+            // Shown in dropdown
+            const notifList = document.getElementById('notificationList');
+            if (notifications.length === 0) {
+                notifList.innerHTML = '<div class="text-center p-4 text-muted">No notifications</div>';
+            } else {
+                notifList.innerHTML = notifications.map(n => `
+                    <div class="notification-item p-3 border-bottom ${!n.is_read ? 'bg-light' : ''}" data-id="${n.id}">
+                        <div class="d-flex justify-content-between">
+                            <strong class="text-dark">${n.title}</strong>
+                            <small class="text-muted">${new Date(n.created_at).toLocaleString()}</small>
+                        </div>
+                        <p class="mb-1 small">${n.message}</p>
+                        ${!n.is_read ? '<span class="badge bg-primary">New</span>' : ''}
+                    </div>
+                `).join('');
+            }
         }
-        
-        // Data loaded on page load
-        loadData();
-    });
+    } catch (err) {
+        console.error("Notification load error:", err);
+    }
+}
+
+// ========== Notification real time check (every 30 seconds) ==========
+let notificationInterval;
+function startNotificationPolling() {
+    if (notificationInterval) clearInterval(notificationInterval);
+    notificationInterval = setInterval(() => {
+        loadNurseNotifications();
+    }, 30000); // Will check every 30 seconds
+}
+
+// Show dropdown when bell is clicked
+document.getElementById('notificationBell').addEventListener('click', (e) => {
+    e.stopPropagation();
+    const dropdown = document.getElementById('notificationDropdown');
+    if (dropdown.style.display === 'none' || !dropdown.style.display) {
+        dropdown.style.display = 'block';
+        loadNurseNotifications(); // Refresh
+    } else {
+        dropdown.style.display = 'none';
+    }
+});
+
+// Dropdown closed when clicked outside
+document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('notificationDropdown');
+    const bell = document.getElementById('notificationBell');
+    if (dropdown && !dropdown.contains(e.target) && !bell.contains(e.target)) {
+        dropdown.style.display = 'none';
+    }
+});
+
+// Mark all notifications as read
+document.getElementById('markAllReadBtn').addEventListener('click', async () => {
+    try {
+        await fetch(`${API}/mark-notifications-read/${nurseData.id}`, { method: 'POST' });
+        loadNurseNotifications();
+    } catch (err) {
+        console.error(err);
+    }
+});
+
+// DOM when loaded
+document.addEventListener('DOMContentLoaded', () => {
+    // Notification loading and polling
+    loadNurseNotifications();
+    startNotificationPolling();
+
+    // Load status
+    loadNurseStatus();
+
+    // Logout button
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', handleLogout);
+    }
+    
+    // Refresh button
+    const refreshBtn = document.getElementById('refreshAppointmentsBtn');
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', loadData);
+    }
+
+    // Listen for changes in the status select box
+    const statusSelect = document.getElementById('statusSelect');
+    if (statusSelect) {
+        statusSelect.addEventListener('change', (e) => {
+            const newStatus = e.target.value === "1";
+            updateNurseStatus(newStatus);
+        });
+    }
+    
+    // Data load
+    loadData();
+});
     </script>
 </body>
 </html>
